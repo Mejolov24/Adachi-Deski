@@ -28,7 +28,7 @@ window/size/transparent=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/per_pixel_transparency/allowed=true
-window/handheld/orientation=1
+window/handheld/orientation=6
 
 [global_group]
 
