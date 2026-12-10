@@ -1,3 +1,4 @@
+class_name DeskiMain
 extends Control
 @export_group("Nodes")
 @export var rei : ReiAnimationHandler
@@ -35,19 +36,18 @@ var chiken_clear_in_progress : bool = false
 @export var rei_sounds : Array[AudioStream]
 @export var eat_sounds_2 : Array[AudioStream]
 
-var blinking_in_progress = false
-var is_mouse_inside = false
-var food_inside = false
+## processes booleans
+var blinking_in_progress : bool = false
+var is_mouse_inside : bool = false
+var food_inside : bool = false
+var active_pat : bool = true
 
 var eat_accumulation : float = 0.0
 var pat_accumulation : float = 0.0
-var current_food
+var current_food : Node
 var finished_sound : bool = true
 var mouse_speed = 0.0
 var is_mouse_held : bool = false
-## -- setters -- ##
-
-
 
 func area_in(area : Area2D):
 	if(area.is_in_group("food")):
@@ -89,8 +89,6 @@ func eat_process(delta : float):
 	eat_accumulation = max(0.0, eat_accumulation - (eat_decay_rate * delta))
 	var eat_percentage = clamp(eat_accumulation / eat_threshold, 0.0, 1.0)
 	food_bar.value = eat_percentage
-
-var active_pat = true
 
 func pat_process(intensity : int, delta : float):
 	if(intensity > pat_hard_cap): intensity = pat_hard_cap
@@ -157,6 +155,7 @@ func spawn_chiken():
 	chiken.disable_chiken_fix = disable_chiken_fix
 	karage_container.add_child(chiken)
 	chiken_secret()
+
 ## -- setups -- ##
 
 func setup_pat_area():
@@ -176,30 +175,3 @@ func _process(delta: float) -> void:
 	
 	pat_process(mouse_speed,delta);
 	eat_process(delta)
-
-
-func _on_happynes_value_changed(value: float) -> void:
-	pat_decay_rate = value
-
-
-func _on_food_value_changed(value: float) -> void:
-	eat_decay_rate = value
-
-func _on_check_button_toggled(toggled_on: bool) -> void:
-	disable_chiken_fix = !toggled_on
-	for child in karage_container.get_children():
-		child.disable_chiken_fix = !toggled_on
-		if(toggled_on):
-			child.delete_timer.start()
-		else:
-			child.delete_timer.stop()
-
-
-
-
-
-func _on_happynes_max_value_changed(value: float) -> void:
-	pat_threshold = value
-
-func _on_food_max_value_changed(value: float) -> void:
-	eat_threshold = value

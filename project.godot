@@ -13,6 +13,8 @@ config_version=5
 config/name="Adachi deski"
 run/main_scene="uid://v6rt5jygthto"
 config/features=PackedStringArray("4.7", "Mobile")
+boot_splash/use_filter=false
+boot_splash/image="uid://bgfwnrss1rmw2"
 config/icon="res://icon.svg"
 
 [autoload]

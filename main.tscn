@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" uid="uid://ysnfj34xcd64" path="res://resources/queen/mouths/mouth3.png" id="26_seu75"]
 [ext_resource type="Texture2D" uid="uid://b22ef670b4wf0" path="res://resources/queen/mouths/mouth4.png" id="27_htxhm"]
 [ext_resource type="Texture2D" uid="uid://cag43vtfghgke" path="res://resources/queen/mouths/mouth6.png" id="28_jq2sk"]
+[ext_resource type="Script" uid="uid://cqy0apvw35voa" path="res://settings.gd" id="28_seu75"]
 [ext_resource type="Texture2D" uid="uid://cdobo6xgqeu0r" path="res://resources/queen/mouths/mouth2.png" id="29_4k2k6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8a7rb"]
@@ -97,10 +98,13 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("29_4k2k6")
+}, {
+"duration": 1.0,
+"texture": null
 }],
 "loop": 0,
 "name": &"eating",
-"speed": 7.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -174,47 +178,40 @@ eat_sounds_2 = Array[AudioStream]([ExtResource("9_82xsv"), ExtResource("10_getpj
 [node name="Rei" type="Node2D" parent="." unique_id=724206128 node_paths=PackedStringArray("eyes", "mouths", "blush")]
 position = Vector2(128, 576)
 script = ExtResource("19_qsp4k")
-eyes = NodePath("Eyes")
-mouths = NodePath("mouths")
-blush = NodePath("blush")
+eyes = NodePath("Body/Head/Eyes")
+mouths = NodePath("Body/Head/mouths")
+blush = NodePath("Body/Head/blush")
 
 [node name="Body" type="Sprite2D" parent="Rei" unique_id=1688122891]
-position = Vector2(1.5258789e-05, -208)
-scale = Vector2(0.33, 0.33)
+position = Vector2(0, -200)
+scale = Vector2(0.32, 0.32)
 texture = ExtResource("12_82xsv")
 
-[node name="Head" type="Sprite2D" parent="Rei" unique_id=1465407834]
-position = Vector2(-10, -508.8)
-scale = Vector2(0.33, 0.33)
+[node name="Head" type="Sprite2D" parent="Rei/Body" unique_id=1465407834]
+position = Vector2(-29, -911)
 texture = ExtResource("13_ryguw")
+offset = Vector2(-0.99, -0.5)
 
-[node name="Eyes" type="AnimatedSprite2D" parent="Rei" unique_id=765599414]
-position = Vector2(-10, -508.8)
-scale = Vector2(0.33, 0.33)
+[node name="Eyes" type="AnimatedSprite2D" parent="Rei/Body/Head" unique_id=765599414]
 sprite_frames = SubResource("SpriteFrames_8a7rb")
-animation = &"blink"
-frame = 2
-frame_progress = 1.0
+animation = &"normal"
 
-[node name="mouths" type="AnimatedSprite2D" parent="Rei" unique_id=661582533]
-position = Vector2(-10, -508.8)
-scale = Vector2(0.33, 0.33)
+[node name="mouths" type="AnimatedSprite2D" parent="Rei/Body/Head" unique_id=661582533]
 sprite_frames = SubResource("SpriteFrames_f3r87")
-animation = &"eating"
-frame = 4
-frame_progress = 1.0
+animation = &"normal"
+autoplay = "normal"
 
-[node name="blush" type="Sprite2D" parent="Rei" unique_id=1529578361]
+[node name="blush" type="Sprite2D" parent="Rei/Body/Head" unique_id=1529578361]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(1, 1, 0, 1)
-position = Vector2(-13, -496)
-rotation = 0.087266445
-scale = Vector2(0.067, 0.067)
-skew = 0.48694685
+position = Vector2(-5.375, 39.12497)
+rotation = 0.08726645
+scale = Vector2(0.22, 0.22)
+skew = 0.48694694
 texture = ExtResource("5_lquwl")
 
 [node name="pat_area" type="Area2D" parent="." unique_id=521267161 groups=["food"]]
-position = Vector2(121, 72)
+position = Vector2(120, 88)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pat_area" unique_id=614655796]
 position = Vector2(0, -10)
@@ -359,12 +356,20 @@ easing = 1
 transition = 7
 metadata/_custom_type_script = "uid://br2m6xe1poawt"
 
-[node name="settings" type="Panel" parent="SettingsTweener" unique_id=1966772484]
+[node name="settings" type="Panel" parent="SettingsTweener" unique_id=1966772484 node_paths=PackedStringArray("root", "happyness_decay", "happyness_max", "food_decay", "food_max", "chiken_fix", "flip")]
 offset_left = 8.0
 offset_top = -248.43
 offset_right = 192.0
 offset_bottom = -8.429993
 theme = ExtResource("6_5vw27")
+script = ExtResource("28_seu75")
+root = NodePath("../..")
+happyness_decay = NodePath("happynes_decay")
+happyness_max = NodePath("happynes_max")
+food_decay = NodePath("food_Decay")
+food_max = NodePath("food_max")
+chiken_fix = NodePath("CheckButton")
+flip = NodePath("flip")
 
 [node name="happynes_decay" parent="SettingsTweener/settings" unique_id=623857584 instance=ExtResource("22_ryguw")]
 layout_mode = 0
@@ -374,8 +379,10 @@ offset_right = 174.0
 offset_bottom = 40.429993
 min_value = 1.0
 max_value = 48.0
+step = 0.0
 value = 12.0
 Name = "Happiness decay"
+decimal_places = 0
 
 [node name="happynes_max" parent="SettingsTweener/settings" unique_id=1320067507 instance=ExtResource("22_ryguw")]
 layout_mode = 0
@@ -385,8 +392,10 @@ offset_right = 174.0
 offset_bottom = 128.43
 min_value = 128.0
 max_value = 1024.0
+step = 0.0
 value = 412.0
 Name = "Max Happiness"
+decimal_places = 0
 
 [node name="food_Decay" parent="SettingsTweener/settings" unique_id=840346112 instance=ExtResource("22_ryguw")]
 layout_mode = 0
@@ -396,7 +405,9 @@ offset_right = 174.0
 offset_bottom = 80.42999
 min_value = 1.0
 max_value = 64.0
+step = 0.0
 Name = "Hungriness decay"
+decimal_places = 0
 
 [node name="food_max" parent="SettingsTweener/settings" unique_id=1610199424 instance=ExtResource("22_ryguw")]
 layout_mode = 0
@@ -406,8 +417,10 @@ offset_right = 171.0
 offset_bottom = 168.43
 min_value = 128.0
 max_value = 1024.0
+step = 0.0
 value = 412.0
 Name = "Max Hunger"
+decimal_places = 0
 
 [node name="CheckButton" type="CheckButton" parent="SettingsTweener/settings" unique_id=580823006]
 layout_mode = 0
@@ -443,9 +456,5 @@ end_frame = 19
 metadata/_custom_type_script = "uid://v5yhtyq8hqgh"
 
 [connection signal="toggled" from="Button" to="SettingsTweener" method="set_value"]
-[connection signal="value_changed" from="SettingsTweener/settings/happynes_decay" to="." method="_on_happynes_value_changed"]
-[connection signal="value_changed" from="SettingsTweener/settings/happynes_max" to="." method="_on_happynes_max_value_changed"]
-[connection signal="value_changed" from="SettingsTweener/settings/food_Decay" to="." method="_on_food_value_changed"]
-[connection signal="value_changed" from="SettingsTweener/settings/food_max" to="." method="_on_food_max_value_changed"]
 [connection signal="toggled" from="SettingsTweener/settings/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="toggled" from="SettingsTweener/settings/flip" to="." method="_on_flip_toggled"]

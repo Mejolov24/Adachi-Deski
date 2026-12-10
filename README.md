@@ -24,6 +24,7 @@ Adachi rei as a silly desktop companion, she's just happy to be there :)
 ## Pending (Overall):
  - [ ] Decouple certain functions from main.gd
  - [ ] Fix naming ambiguity/inconsistency of variable names
+ - [ ] Add cosmetics
  - [ ] Boot animation
  - [ ] Shaders
  - [ ] Replace Rei's sprites with official ones (thanks retail trash for the suggestion)
