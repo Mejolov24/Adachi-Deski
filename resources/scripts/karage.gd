@@ -1,17 +1,22 @@
 class_name FoodBody2D
 extends RigidBody2D
 
+
+@export_category("Nodes")
+@export var area : Area2D
+@export var sprite : Sprite2D
+@export var particles : CPUParticles2D
+@export var collision_1 : CollisionShape2D ## for random scaling
+@export var collision_2 : CollisionShape2D
+
 @export var delete_time : float = 30
+@export_category("Physics")
 @export var follow_force: float = 1024.0
 @export var max_speed: float = 512.0
 @export var damping: float = 32.0
 
-@export var area : Area2D
-@export var sprite : Sprite2D
-@export var sprite_2 : Sprite2D
-@export var collision_1 : CollisionShape2D
-@export var collision_2 : CollisionShape2D
 @export var disable_chiken_fix : bool = false
+
 var delete_timer : Timer
 var delete_tween : Tween
 
@@ -23,21 +28,16 @@ func delete():
 	delete_tween.finished.connect(queue_free)
 	delete_tween.tween_property(self, "modulate:a",0,1)
 
-func set_karage_type(type : bool):
-	sprite.visible = !type
-	sprite_2.visible = type
 
 func set_size(size : float):
 	var _scale = Vector2(size, size)
 	sprite.scale = _scale
-	sprite_2.scale = _scale
 	collision_1.scale = _scale
 	collision_2.scale = _scale
 
 func _ready() -> void:
 	area.mouse_entered.connect(func(): hovering = true)
 	area.mouse_exited.connect(func(): hovering = false)
-	set_karage_type(randi_range(0,1))
 	set_size(randf_range(1.2,1.8))
 	
 	delete_timer =  Timer.new()
@@ -52,8 +52,10 @@ func _input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				holding = hovering
+				particles.emitting = hovering
 			else:
 				holding = false
+				particles.emitting = false
 
 func _physics_process(_delta: float) -> void:
 	if(!holding) : return

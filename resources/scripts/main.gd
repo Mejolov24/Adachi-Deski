@@ -9,7 +9,7 @@ extends Control
 
 @export_group("Resources")
 @export var chiken_bucket : Button
-@export var chiken_scene : PackedScene
+@export var chiken_scenes : Array[PackedScene]
 @export var rei_audio : AudioStreamPlayer
 @export var other_audio : AudioStreamPlayer
 @export var karage_container : Node
@@ -148,7 +148,7 @@ func spawn_chiken():
 		for child in karage_container.get_children():
 			if child.global_position.distance_to(spawn_pos) < 30: return
 	
-	var chiken = chiken_scene.instantiate()
+	var chiken = chiken_scenes.pick_random().instantiate()
 	chiken.position = spawn_pos
 	chiken.hovering = true
 	chiken.holding = true
@@ -167,7 +167,7 @@ func setup_pat_area():
 func _ready() -> void:
 	setup_pat_area()
 	chiken_bucket.button_down.connect(spawn_chiken)
-
+	resized.connect(_on_resized)
 
 func _process(delta: float) -> void:
 	if is_mouse_inside: mouse_speed = Input.get_last_mouse_velocity().length()
@@ -175,3 +175,14 @@ func _process(delta: float) -> void:
 	
 	pat_process(mouse_speed,delta);
 	eat_process(delta)
+
+## scaling of the world border
+func _on_resized() -> void:
+	var rect := get_viewport().get_visible_rect()
+	var w := rect.size.x
+	var h := rect.size.y
+	
+	$StaticBody2D/left.position = Vector2(rect.position.x, h * 0.5)
+	$StaticBody2D/right.position = Vector2(rect.position.x + w, h * 0.5)
+	$StaticBody2D/top.position = Vector2(w * 0.5, rect.position.y)
+	$StaticBody2D/bottom.position = Vector2(w * 0.5, rect.position.y + h)

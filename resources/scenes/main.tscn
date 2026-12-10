@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://v6rt5jygthto"]
 
 [ext_resource type="Script" uid="uid://d4e3yb7tt58fj" path="res://resources/scripts/main.gd" id="1_1iwgk"]
-[ext_resource type="PackedScene" uid="uid://bwe3tllqvcgfo" path="res://resources/scenes/asdas.tscn" id="2_1iwgk"]
+[ext_resource type="PackedScene" uid="uid://c41etbabrclxv" path="res://resources/scenes/food_base.tscn" id="2_1iwgk"]
 [ext_resource type="AudioStream" uid="uid://depr6r33d7dwx" path="res://resources/audio/rei/eat_1.mp3" id="3_6ktyc"]
+[ext_resource type="PackedScene" uid="uid://dkqfg5l0tn56e" path="res://resources/scenes/kfc.tscn" id="3_x3fnh"]
 [ext_resource type="AudioStream" uid="uid://rgskgtpct7lg" path="res://resources/audio/rei/eat_2.mp3" id="4_4qhyj"]
 [ext_resource type="AudioStream" uid="uid://bk2dqdpr158wl" path="res://resources/audio/rei/ah.wav" id="5_gx2h2"]
 [ext_resource type="AudioStream" uid="uid://cuwt8qtsqt6v3" path="res://resources/audio/rei/ah_2.wav" id="6_3twjc"]
@@ -162,11 +163,11 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_1iwgk")
 rei = NodePath("Rei")
-pat_area = NodePath("pat_area")
+pat_area = NodePath("Rei/pat_area")
 pat_bar = NodePath("pat_bar")
 food_bar = NodePath("food_bar")
 chiken_bucket = NodePath("Chiken_Bucket")
-chiken_scene = ExtResource("2_1iwgk")
+chiken_scenes = Array[PackedScene]([ExtResource("2_1iwgk"), ExtResource("3_x3fnh")])
 rei_audio = NodePath("AudioStreamPlayer")
 other_audio = NodePath("AudioStreamPlayer2")
 karage_container = NodePath("karage_container")
@@ -218,10 +219,10 @@ scale = Vector2(0.22, 0.22)
 skew = 0.48694694
 texture = ExtResource("23_xemqt")
 
-[node name="pat_area" type="Area2D" parent="." unique_id=521267161 groups=["food"]]
-position = Vector2(120, 88)
+[node name="pat_area" type="Area2D" parent="Rei" unique_id=521267161 groups=["food"]]
+position = Vector2(-8, -488)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="pat_area" unique_id=614655796]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rei/pat_area" unique_id=614655796]
 position = Vector2(0, -10)
 shape = SubResource("CircleShape2D_4c57u")
 
@@ -303,19 +304,19 @@ region_rect = Rect2(0, 0, 24, 0)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1706994786]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=917837673]
+[node name="bottom" type="CollisionShape2D" parent="StaticBody2D" unique_id=917837673]
 position = Vector2(128, 576)
 shape = SubResource("WorldBoundaryShape2D_l083t")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1332448573]
+[node name="right" type="CollisionShape2D" parent="StaticBody2D" unique_id=1332448573]
 position = Vector2(256, 256)
 shape = SubResource("WorldBoundaryShape2D_08p63")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1848864426]
+[node name="left" type="CollisionShape2D" parent="StaticBody2D" unique_id=1848864426]
 position = Vector2(0, 256)
 shape = SubResource("WorldBoundaryShape2D_kek77")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1952805548]
+[node name="top" type="CollisionShape2D" parent="StaticBody2D" unique_id=1952805548]
 position = Vector2(128, 0)
 shape = SubResource("WorldBoundaryShape2D_4c57u")
 
@@ -325,7 +326,44 @@ max_polyphony = 4
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1319275997]
 max_polyphony = 4
 
-[node name="Button" type="Button" parent="." unique_id=966716218]
+[node name="Chiken_Bucket" type="Button" parent="." unique_id=1221335871]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -136.0
+offset_right = 131.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("24_8xdpb")
+
+[node name="Chiken_Bucket_Area" type="Area2D" parent="Chiken_Bucket" unique_id=772325435]
+position = Vector2(-136, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chiken_Bucket/Chiken_Bucket_Area" unique_id=965453747]
+position = Vector2(63, 63)
+shape = SubResource("RectangleShape2D_nn8ea")
+
+[node name="UITweener" type="Node" parent="Chiken_Bucket/Chiken_Bucket_Area" unique_id=1837903359 node_paths=PackedStringArray("target")]
+script = ExtResource("26_d3onx")
+target = NodePath("../..")
+show_offset = Vector2(-136, 0)
+duration = 0.6
+hide_timeout = 4.0
+metadata/_custom_type_script = "uid://br2m6xe1poawt"
+
+[node name="ChikenBucket" type="Sprite2D" parent="Chiken_Bucket" unique_id=1578178004]
+texture_filter = 1
+position = Vector2(64, 64)
+texture = ExtResource("27_w4s5m")
+
+[node name="karage_container" type="Node2D" parent="." unique_id=725623971]
+
+[node name="Settings_button" type="Button" parent="." unique_id=966716218]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -337,7 +375,7 @@ theme = ExtResource("24_8xdpb")
 toggle_mode = true
 metadata/_edit_use_anchors_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Button" unique_id=779414662]
+[node name="Sprite2D" type="Sprite2D" parent="Settings_button" unique_id=779414662]
 texture_filter = 1
 position = Vector2(19, 19)
 scale = Vector2(1.5, 1.5)
@@ -345,34 +383,15 @@ texture = ExtResource("25_t2kn5")
 hframes = 5
 frame = 4
 
-[node name="karage_container" type="Node2D" parent="." unique_id=725623971]
-
-[node name="QuickSpritePlayer" type="Sprite2D" parent="." unique_id=1461657486]
-position = Vector2(136, 208.00002)
-scale = Vector2(5, 5)
-texture = ExtResource("30_ec2yh")
-hframes = 5
-vframes = 4
-frame = 19
-script = ExtResource("31_mdfju")
-FPS = 8
-start_frame = 8
-end_frame = 19
-metadata/_custom_type_script = "uid://v5yhtyq8hqgh"
-
 [node name="Settings2" type="Panel" parent="." unique_id=1966772484 node_paths=PackedStringArray("root", "happyness_decay", "happyness_max", "food_decay", "food_max", "chiken_fix", "flip")]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 1.0
 offset_left = -96.0
-offset_top = -816.0
+offset_top = -240.0
 offset_right = 88.0
-offset_bottom = -576.0
 grow_horizontal = 2
-grow_vertical = 0
 theme = ExtResource("24_8xdpb")
 script = ExtResource("28_6l1uu")
 root = NodePath("..")
@@ -476,43 +495,21 @@ transition = 4
 hide_timeout = 0.0
 metadata/_custom_type_script = "uid://br2m6xe1poawt"
 
-[node name="Chiken_Bucket" type="Button" parent="." unique_id=1221335871]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 3.0
-offset_top = -136.0
-offset_right = 131.0
-offset_bottom = -8.0
-grow_horizontal = 0
-grow_vertical = 0
-theme = ExtResource("24_8xdpb")
+[node name="QuickSpritePlayer" type="Sprite2D" parent="." unique_id=1461657486]
+position = Vector2(136, 208.00002)
+scale = Vector2(5, 5)
+texture = ExtResource("30_ec2yh")
+hframes = 5
+vframes = 4
+frame = 19
+script = ExtResource("31_mdfju")
+FPS = 8
+start_frame = 8
+end_frame = 19
+metadata/_custom_type_script = "uid://v5yhtyq8hqgh"
 
-[node name="Chiken_Bucket_Area" type="Area2D" parent="Chiken_Bucket" unique_id=772325435]
-position = Vector2(-136, 0)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chiken_Bucket/Chiken_Bucket_Area" unique_id=965453747]
-position = Vector2(63, 63)
-shape = SubResource("RectangleShape2D_nn8ea")
-
-[node name="UITweener" type="Node" parent="Chiken_Bucket/Chiken_Bucket_Area" unique_id=1837903359 node_paths=PackedStringArray("target")]
-script = ExtResource("26_d3onx")
-target = NodePath("../..")
-show_offset = Vector2(-136, 0)
-duration = 0.6
-hide_timeout = 4.0
-metadata/_custom_type_script = "uid://br2m6xe1poawt"
-
-[node name="ChikenBucket" type="Sprite2D" parent="Chiken_Bucket" unique_id=1578178004]
-texture_filter = 1
-position = Vector2(64, 64)
-texture = ExtResource("27_w4s5m")
-
-[connection signal="toggled" from="Button" to="Settings2/UITweener" method="set_value"]
-[connection signal="toggled" from="Settings2/CheckButton" to="." method="_on_check_button_toggled"]
-[connection signal="toggled" from="Settings2/flip" to="." method="_on_flip_toggled"]
 [connection signal="mouse_entered" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="show_ui"]
 [connection signal="mouse_exited" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="hide_ui"]
+[connection signal="toggled" from="Settings_button" to="Settings2/UITweener" method="set_value"]
+[connection signal="toggled" from="Settings2/CheckButton" to="." method="_on_check_button_toggled"]
+[connection signal="toggled" from="Settings2/flip" to="." method="_on_flip_toggled"]
