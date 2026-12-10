@@ -1,55 +1,113 @@
 [gd_scene format=3 uid="uid://v6rt5jygthto"]
 
 [ext_resource type="Script" uid="uid://d4e3yb7tt58fj" path="res://resources/scripts/main.gd" id="1_h2yge"]
-[ext_resource type="Texture2D" uid="uid://dxed4odo71u1f" path="res://resources/queen/body.png" id="1_ig7tw"]
 [ext_resource type="AudioStream" uid="uid://depr6r33d7dwx" path="res://resources/audio/rei/eat_1.mp3" id="2_ycdy4"]
-[ext_resource type="Texture2D" uid="uid://trsq6gp1qhuk" path="res://resources/queen/open.png" id="3_kek77"]
 [ext_resource type="AudioStream" uid="uid://rgskgtpct7lg" path="res://resources/audio/rei/eat_2.mp3" id="3_w48qg"]
-[ext_resource type="Texture2D" uid="uid://cqxfjtqb8ob1v" path="res://resources/queen/closed.png" id="4_4c57u"]
 [ext_resource type="AudioStream" uid="uid://bk2dqdpr158wl" path="res://resources/audio/rei/ah.wav" id="5_2cqfq"]
-[ext_resource type="Texture2D" uid="uid://g8k6i62djxwb" path="res://resources/queen/mouth.png" id="5_efxa6"]
-[ext_resource type="Texture2D" uid="uid://dxa3fcfv4bq6t" path="res://resources/queen/Blush-PNG-Image-4236389481.png" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://ctr6gwbousatv" path="res://resources/queen/Blush-PNG-Image-4236389481.png" id="5_lquwl"]
 [ext_resource type="AudioStream" uid="uid://cuwt8qtsqt6v3" path="res://resources/audio/rei/ah_2.wav" id="6_2cqfq"]
 [ext_resource type="Theme" uid="uid://bjxy148vot7yt" path="res://resources/theme.tres" id="6_5vw27"]
 [ext_resource type="Texture2D" uid="uid://dvk1q6gno1yb6" path="res://resources/sprites/icon_spritesheet.png" id="6_7mycd"]
 [ext_resource type="AudioStream" uid="uid://ca7rp5tc0nbag" path="res://resources/audio/rei/ah_3.wav" id="6_074og"]
-[ext_resource type="Texture2D" uid="uid://d3dx4uu4tvlc2" path="res://resources/queen/mouth_2.png" id="6_dg77c"]
 [ext_resource type="Texture2D" uid="uid://4x2unforb3nh" path="res://resources/sprites/chiken_bucket.png" id="7_272bh"]
 [ext_resource type="AudioStream" uid="uid://d1e8tnrhcnydi" path="res://resources/audio/rei/mah.wav" id="7_cegan"]
 [ext_resource type="AudioStream" uid="uid://cevqfsbonm0v3" path="res://resources/audio/rei/mah_2.wav" id="8_82xsv"]
 [ext_resource type="AudioStream" uid="uid://n0ygt0rfrspb" path="res://resources/audio/rei/mhm.wav" id="9_82xsv"]
 [ext_resource type="PackedScene" uid="uid://bwe3tllqvcgfo" path="res://resources/karage.tscn" id="9_kek77"]
 [ext_resource type="AudioStream" uid="uid://dkd0lwcng321t" path="res://resources/audio/rei/mhm_2.wav" id="10_getpj"]
+[ext_resource type="Texture2D" uid="uid://dnsbib8xn6lgp" path="res://resources/queen/headless rei.png" id="12_82xsv"]
+[ext_resource type="Texture2D" uid="uid://b0yd10cqwo5mr" path="res://resources/queen/head(1).png" id="13_ryguw"]
+[ext_resource type="Texture2D" uid="uid://dliqvk48omex4" path="res://resources/queen/eyes/happy.png" id="15_d13ii"]
+[ext_resource type="Script" uid="uid://behd38ssqwtu2" path="res://Main_rei.gd" id="19_qsp4k"]
 [ext_resource type="Script" uid="uid://br2m6xe1poawt" path="res://UI_tweener.gd" id="20_getpj"]
+[ext_resource type="Texture2D" uid="uid://00a5ucguixom" path="res://resources/queen/eyes/closed.png" id="21_ryguw"]
+[ext_resource type="Texture2D" uid="uid://bf51ybheidk4j" path="res://resources/queen/eyes/closed2.png" id="22_d13ii"]
 [ext_resource type="PackedScene" uid="uid://hltnrxfcydvo" path="res://fancy_slider.tscn" id="22_ryguw"]
 [ext_resource type="Texture2D" uid="uid://cka4l4twqjnao" path="res://resources/sprites/explosion.png" id="23_1u8w0"]
 [ext_resource type="Script" uid="uid://v5yhtyq8hqgh" path="res://resources/scripts/sprite_player.gd" id="24_0odxb"]
+[ext_resource type="Texture2D" uid="uid://bvmiv2qsdnuto" path="res://resources/queen/eyes/happy2.png" id="25_kq58d"]
+[ext_resource type="Texture2D" uid="uid://ysnfj34xcd64" path="res://resources/queen/mouths/mouth3.png" id="26_seu75"]
+[ext_resource type="Texture2D" uid="uid://b22ef670b4wf0" path="res://resources/queen/mouths/mouth4.png" id="27_htxhm"]
+[ext_resource type="Texture2D" uid="uid://cag43vtfghgke" path="res://resources/queen/mouths/mouth6.png" id="28_jq2sk"]
+[ext_resource type="Texture2D" uid="uid://cdobo6xgqeu0r" path="res://resources/queen/mouths/mouth2.png" id="29_4k2k6"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_l083t"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_8a7rb"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_kek77")
+"texture": ExtResource("21_ryguw")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_4c57u")
+"texture": ExtResource("22_d13ii")
+}, {
+"duration": 1.0,
+"texture": null
 }],
-"loop": 1,
-"name": &"default",
+"loop": 0,
+"name": &"blink",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_d13ii")
+}],
+"loop": 0,
+"name": &"happy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_kq58d")
+}],
+"loop": 0,
+"name": &"happy_2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"normal",
 "speed": 5.0
 }]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_kek77"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_f3r87"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_efxa6")
+"texture": ExtResource("26_seu75")
+}],
+"loop": 0,
+"name": &"eat",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_htxhm")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_dg77c")
+"texture": ExtResource("28_jq2sk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_4k2k6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_jq2sk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_4k2k6")
 }],
-"loop": 1,
-"name": &"default",
+"loop": 0,
+"name": &"eating",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"normal",
 "speed": 5.0
 }]
 
@@ -90,7 +148,7 @@ normal = Vector2(0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l083t"]
 size = Vector2(154, 154)
 
-[node name="Control" type="Control" unique_id=1716546141 node_paths=PackedStringArray("head", "body", "mouth", "blush", "pat_area", "pat_bar", "food_bar", "chiken_bucket", "rei_audio", "other_audio", "karage_container", "explosion_gfx")]
+[node name="Control" type="Control" unique_id=1716546141 node_paths=PackedStringArray("rei", "pat_area", "pat_bar", "food_bar", "chiken_bucket", "rei_audio", "other_audio", "karage_container", "explosion_gfx")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -99,10 +157,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_h2yge")
-head = NodePath("head")
-body = NodePath("body")
-mouth = NodePath("mouth")
-blush = NodePath("blush")
+rei = NodePath("Rei")
 pat_area = NodePath("pat_area")
 pat_bar = NodePath("pat_bar")
 food_bar = NodePath("food_bar")
@@ -116,33 +171,50 @@ eat_sounds = Array[AudioStream]([ExtResource("2_ycdy4"), ExtResource("3_w48qg")]
 rei_sounds = Array[AudioStream]([ExtResource("5_2cqfq"), ExtResource("6_2cqfq"), ExtResource("6_074og"), ExtResource("7_cegan"), ExtResource("8_82xsv")])
 eat_sounds_2 = Array[AudioStream]([ExtResource("9_82xsv"), ExtResource("10_getpj")])
 
-[node name="body" type="Sprite2D" parent="." unique_id=708291939]
-position = Vector2(142.40001, 347.5)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("1_ig7tw")
-offset = Vector2(5, -5)
+[node name="Rei" type="Node2D" parent="." unique_id=724206128 node_paths=PackedStringArray("eyes", "mouths", "blush")]
+position = Vector2(128, 576)
+script = ExtResource("19_qsp4k")
+eyes = NodePath("Eyes")
+mouths = NodePath("mouths")
+blush = NodePath("blush")
 
-[node name="head" type="AnimatedSprite2D" parent="." unique_id=794672110]
-position = Vector2(134.40001, 51.5)
-scale = Vector2(0.2, 0.2)
-sprite_frames = SubResource("SpriteFrames_l083t")
+[node name="Body" type="Sprite2D" parent="Rei" unique_id=1688122891]
+position = Vector2(1.5258789e-05, -208)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("12_82xsv")
 
-[node name="mouth" type="AnimatedSprite2D" parent="." unique_id=327165679]
-position = Vector2(134.40001, 51.5)
-scale = Vector2(0.2, 0.2)
-sprite_frames = SubResource("SpriteFrames_kek77")
-frame_progress = 0.46451518
+[node name="Head" type="Sprite2D" parent="Rei" unique_id=1465407834]
+position = Vector2(-10, -508.8)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("13_ryguw")
 
-[node name="blush" type="Sprite2D" parent="." unique_id=1846801983]
+[node name="Eyes" type="AnimatedSprite2D" parent="Rei" unique_id=765599414]
+position = Vector2(-10, -508.8)
+scale = Vector2(0.33, 0.33)
+sprite_frames = SubResource("SpriteFrames_8a7rb")
+animation = &"blink"
+frame = 2
+frame_progress = 1.0
+
+[node name="mouths" type="AnimatedSprite2D" parent="Rei" unique_id=661582533]
+position = Vector2(-10, -508.8)
+scale = Vector2(0.33, 0.33)
+sprite_frames = SubResource("SpriteFrames_f3r87")
+animation = &"eating"
+frame = 4
+frame_progress = 1.0
+
+[node name="blush" type="Sprite2D" parent="Rei" unique_id=1529578361]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(1, 1, 0, 1)
-position = Vector2(130, 78)
-rotation = 0.08726646
-scale = Vector2(0.07, 0.07)
+position = Vector2(-13, -496)
+rotation = 0.087266445
+scale = Vector2(0.067, 0.067)
+skew = 0.48694685
 texture = ExtResource("5_lquwl")
 
 [node name="pat_area" type="Area2D" parent="." unique_id=521267161 groups=["food"]]
-position = Vector2(136, 58)
+position = Vector2(121, 72)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pat_area" unique_id=614655796]
 position = Vector2(0, -10)
@@ -255,9 +327,10 @@ frame = 4
 position = Vector2(112, 432)
 script = ExtResource("20_getpj")
 target = NodePath("Panel")
-hide_position = Vector2(144, 0)
+hide_position = Vector2(142, 0)
 easing = 1
 transition = 4
+hide_timeout = 4.0
 metadata/_custom_type_script = "uid://br2m6xe1poawt"
 
 [node name="Panel" type="Button" parent="ChikenBuckerTween" unique_id=222284346]

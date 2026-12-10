@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckiwu3dk7jhko"
-path="res://.godot/imported/normal_head.png-42cd5c8880b3b26279ede66f583a4e48.ctex"
+uid="uid://i6cqqbhv48ih"
+path="res://.godot/imported/mouth1.png-8ecd8be743d9bdab9055e22b8c2b1e99.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/queen/normal_head.png"
-dest_files=["res://.godot/imported/normal_head.png-42cd5c8880b3b26279ede66f583a4e48.ctex"]
+source_file="res://resources/queen/mouths/mouth1.png"
+dest_files=["res://.godot/imported/mouth1.png-8ecd8be743d9bdab9055e22b8c2b1e99.ctex"]
 
 [params]
 
