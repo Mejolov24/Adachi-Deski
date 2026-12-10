@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://hltnrxfcydvo"]
 
-[ext_resource type="Theme" uid="uid://bjxy148vot7yt" path="res://resources/theme.tres" id="1_801ct"]
-[ext_resource type="Script" uid="uid://cdfjuhlr285ra" path="res://fancy_slider.gd" id="1_jjob1"]
+[ext_resource type="Theme" uid="uid://bjxy148vot7yt" path="res://resources/theme.tres" id="1_ipi1e"]
+[ext_resource type="Script" uid="uid://cdfjuhlr285ra" path="res://resources/scripts/fancy_slider.gd" id="2_u3am6"]
 
 [node name="HSlider" type="HSlider" unique_id=623857584]
 offset_right = 160.0
 offset_bottom = 16.0
-theme = ExtResource("1_801ct")
+theme = ExtResource("1_ipi1e")
 min_value = 8.0
 max_value = 32.0
 value = 16.0
-script = ExtResource("1_jjob1")
+script = ExtResource("2_u3am6")
+decimal_places = null
 
 [node name="name" type="Label" parent="." unique_id=1847962724]
 layout_mode = 1
@@ -40,8 +41,8 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_801ct")
-text = "00"
+theme = ExtResource("1_ipi1e")
+text = "16"
 horizontal_alignment = 1
 vertical_alignment = 1
 

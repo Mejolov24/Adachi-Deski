@@ -1,5 +1,5 @@
 class_name ReiAnimationHandler
-extends Node2D
+extends Control
 
 @export_group("Nodes")
 @export var eyes : AnimatedSprite2D

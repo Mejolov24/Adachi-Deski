@@ -1,5 +1,6 @@
-class_name food
+class_name FoodBody2D
 extends RigidBody2D
+
 @export var delete_time : float = 30
 @export var follow_force: float = 1024.0
 @export var max_speed: float = 512.0

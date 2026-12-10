@@ -7,6 +7,7 @@ extends HSlider
 		Name = value
 		if has_node("name"):
 			$name.text = value
+
 @export var decimal_places : int = 1
 
 @onready var name_label : Label = $name
