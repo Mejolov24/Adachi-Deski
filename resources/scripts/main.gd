@@ -2,11 +2,11 @@ class_name DeskiMain
 extends Control
 @export_group("Nodes")
 @export var rei : ReiAnimationHandler
-@export var she_did_it : TextureRect
 
 @export var pat_area : Area2D
 @export var pat_bar : ProgressBar
 @export var food_bar : ProgressBar
+@export var explosion_gfx : SPAStreamer
 
 @export_group("Resources")
 @export var chiken_bucket : Button
@@ -14,7 +14,6 @@ extends Control
 @export var rei_audio : AudioStreamPlayer
 @export var other_audio : AudioStreamPlayer
 @export var karage_container : Node
-@export var explosion_gfx : QuickSpritePlayer
 
 @export_group("Parameters")
 
@@ -62,7 +61,6 @@ func area_out(_area : Area2D):
 	food_inside = false
 	rei.set_mouth("normal")
 	if(!is_mouse_held): eat()
-
 
 func eat():
 	eat_accumulation += 48
@@ -126,20 +124,16 @@ func chiken_secret():
 	var chiken_clear_lambda := func():
 		rei_audio.volume_db = 0
 		other_audio.volume_db = 0
-		explosion_gfx.stop()
 		if(audio_player): audio_player.queue_free()
 		for child in karage_container.get_children(): child.queue_free()
 		chiken_clear_in_progress = false
-	
-	var explosion_lambda := func():
-		explosion_gfx.play()
-		if(!audio_player.finished.is_connected(chiken_clear_lambda)): audio_player.finished.connect(chiken_clear_lambda)
-		audio_player.stream = load("res://resources/audio/explosion.wav")
-		audio_player.play()
+		print("CHIKEN EXPLOSION")
+		
 	
 	audio_player.stream = load("res://resources/audio/rei/theres_so_much_chiken.wav")
 	add_child(audio_player)
-	if(!audio_player.finished.is_connected(explosion_lambda)): audio_player.finished.connect(explosion_lambda)
+	if(!explosion_gfx.finished.is_connected(chiken_clear_lambda)):explosion_gfx.finished.connect(chiken_clear_lambda,CONNECT_ONE_SHOT)
+	if(!audio_player.finished.is_connected(explosion_gfx.explode)): audio_player.finished.connect(explosion_gfx.explode)
 	audio_player.play()
 
 func spawn_chiken():

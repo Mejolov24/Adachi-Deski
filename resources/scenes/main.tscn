@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://dnsbib8xn6lgp" path="res://resources/queen/headless rei.png" id="13_t0xxm"]
 [ext_resource type="Texture2D" uid="uid://b0yd10cqwo5mr" path="res://resources/queen/head(1).png" id="14_na0sl"]
 [ext_resource type="Texture2D" uid="uid://00a5ucguixom" path="res://resources/queen/eyes/closed.png" id="15_0i50n"]
+[ext_resource type="Script" uid="uid://c3jn53ifesscv" path="res://resources/scenes/explosion_gfx.gd" id="15_4qhyj"]
 [ext_resource type="Texture2D" uid="uid://bf51ybheidk4j" path="res://resources/queen/eyes/closed2.png" id="16_xh0li"]
 [ext_resource type="Texture2D" uid="uid://dliqvk48omex4" path="res://resources/queen/eyes/happy.png" id="17_iu6pl"]
 [ext_resource type="Texture2D" uid="uid://bvmiv2qsdnuto" path="res://resources/queen/eyes/happy2.png" id="18_kliqg"]
@@ -32,8 +33,8 @@
 [ext_resource type="Texture2D" uid="uid://4x2unforb3nh" path="res://resources/sprites/chiken_bucket.png" id="27_w4s5m"]
 [ext_resource type="Script" uid="uid://cqy0apvw35voa" path="res://resources/scripts/settings.gd" id="28_6l1uu"]
 [ext_resource type="PackedScene" uid="uid://hltnrxfcydvo" path="res://resources/scenes/fancy_slider.tscn" id="28_p2xr3"]
+[ext_resource type="AudioStream" uid="uid://dgki7081ay4ha" path="res://resources/audio/explosion.wav" id="29_gx2h2"]
 [ext_resource type="Texture2D" uid="uid://cka4l4twqjnao" path="res://resources/sprites/explosion.png" id="30_ec2yh"]
-[ext_resource type="Script" uid="uid://v5yhtyq8hqgh" path="res://resources/scripts/sprite_player.gd" id="31_mdfju"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8a7rb"]
 animations = [{
@@ -217,7 +218,7 @@ normal = Vector2(0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nn8ea"]
 size = Vector2(130, 130)
 
-[node name="Control" type="Control" unique_id=1716546141 node_paths=PackedStringArray("rei", "she_did_it", "pat_area", "pat_bar", "food_bar", "chiken_bucket", "rei_audio", "other_audio", "karage_container", "explosion_gfx")]
+[node name="Control" type="Control" unique_id=1716546141 node_paths=PackedStringArray("rei", "pat_area", "pat_bar", "food_bar", "explosion_gfx", "chiken_bucket", "rei_audio", "other_audio", "karage_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -227,16 +228,15 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_1iwgk")
 rei = NodePath("Rei")
-she_did_it = NodePath("")
 pat_area = NodePath("Rei/pat_area")
 pat_bar = NodePath("pat_bar")
 food_bar = NodePath("food_bar")
+explosion_gfx = NodePath("Rei/ExplosionGFX")
 chiken_bucket = NodePath("Chiken_Bucket")
 chiken_scenes = Array[PackedScene]([ExtResource("2_1iwgk"), ExtResource("3_x3fnh")])
 rei_audio = NodePath("AudioStreamPlayer")
 other_audio = NodePath("AudioStreamPlayer2")
 karage_container = NodePath("karage_container")
-explosion_gfx = NodePath("Rei/ExplosionGFX")
 eat_sounds = Array[AudioStream]([ExtResource("3_6ktyc"), ExtResource("4_4qhyj")])
 rei_sounds = Array[AudioStream]([ExtResource("5_gx2h2"), ExtResource("6_3twjc"), ExtResource("7_5afd1"), ExtResource("8_rxxc4"), ExtResource("9_bw543")])
 eat_sounds_2 = Array[AudioStream]([ExtResource("10_pbk7b"), ExtResource("11_6rkvh")])
@@ -256,20 +256,6 @@ eyes = NodePath("Body/Head/Eyes")
 mouths = NodePath("Body/Head/mouths")
 blush = NodePath("Body/Head/blush")
 head = NodePath("Body/Head")
-
-[node name="ExplosionGFX" type="Sprite2D" parent="Rei" unique_id=1461657486]
-z_index = 255
-position = Vector2(8, -368)
-scale = Vector2(5, 5)
-texture = ExtResource("30_ec2yh")
-hframes = 5
-vframes = 4
-frame = 19
-script = ExtResource("31_mdfju")
-FPS = 8
-start_frame = 8
-end_frame = 19
-metadata/_custom_type_script = "uid://v5yhtyq8hqgh"
 
 [node name="Body" type="Sprite2D" parent="Rei" unique_id=1688122891]
 position = Vector2(0, 32)
@@ -319,6 +305,21 @@ player = NodePath("../PatAnimation")
 
 [node name="PatAnimation" type="AnimationPlayer" parent="Rei" unique_id=1194467841]
 libraries/ = SubResource("AnimationLibrary_gx2h2")
+
+[node name="ExplosionGFX" type="Sprite2D" parent="Rei" unique_id=1461657486]
+z_index = 255
+position = Vector2(8, -368)
+scale = Vector2(5, 5)
+texture = ExtResource("30_ec2yh")
+hframes = 5
+vframes = 4
+frame = 19
+script = ExtResource("15_4qhyj")
+stream = ExtResource("29_gx2h2")
+FPS = 8
+start_frame = 8
+end_frame = 19
+metadata/_custom_type_script = "uid://v5yhtyq8hqgh"
 
 [node name="pat_bar" type="ProgressBar" parent="." unique_id=1355460743]
 layout_mode = 1

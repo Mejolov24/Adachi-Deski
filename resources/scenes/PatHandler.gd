@@ -51,21 +51,6 @@ func calculate_mouse_speed(delta : float):
 	last_mouse_pos = current_pos
 	has_last_mouse_pos = true
 
-func explosion():
-	if(explosion_sound_playing): return
-	var audio_player : AudioStreamPlayer = AudioStreamPlayer.new()
-	deski.explosion_gfx.play()
-	audio_player.stream = load("res://resources/audio/explosion.wav")
-	
-	var explosion_finished := func():
-		explosion_sound_playing = false
-		audio_player.queue_free()
-
-	add_child(audio_player)
-	if(!audio_player.finished.is_connected(explosion_finished)): audio_player.finished.connect(explosion_finished)
-	audio_player.play()
-	explosion_sound_playing = true
-
 func _process(delta: float) -> void:
 	if (!patting): return
 	
@@ -74,7 +59,7 @@ func _process(delta: float) -> void:
 	var weight : float = 1.0 - exp(-smoothing_speed * delta)
 	smoothed_speed_scale = lerpf(smoothed_speed_scale, target_speed_scale, weight)
 	player.speed_scale = smoothed_speed_scale
-	print(smoothed_speed_scale)
-	if(smoothed_speed_scale > 0.5) :deski.rei.set_eyes("happy")
+	
+	if(smoothed_speed_scale > 4) :deski.rei.set_eyes("happy")
 	deski.pat_accumulation += (target_speed_scale * delta) +1
-	if(smoothed_speed_scale >= explosion_speed_trigger): explosion()
+	if(smoothed_speed_scale >= explosion_speed_trigger): deski.explosion_gfx.explode()
