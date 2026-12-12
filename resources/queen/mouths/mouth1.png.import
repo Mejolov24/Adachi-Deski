@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i6cqqbhv48ih"
-path="res://.godot/imported/mouth1.png-8ecd8be743d9bdab9055e22b8c2b1e99.ctex"
+path.s3tc="res://.godot/imported/mouth1.png-8ecd8be743d9bdab9055e22b8c2b1e99.s3tc.ctex"
+path.etc2="res://.godot/imported/mouth1.png-8ecd8be743d9bdab9055e22b8c2b1e99.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://resources/queen/mouths/mouth1.png"
-dest_files=["res://.godot/imported/mouth1.png-8ecd8be743d9bdab9055e22b8c2b1e99.ctex"]
+dest_files=["res://.godot/imported/mouth1.png-8ecd8be743d9bdab9055e22b8c2b1e99.s3tc.ctex", "res://.godot/imported/mouth1.png-8ecd8be743d9bdab9055e22b8c2b1e99.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

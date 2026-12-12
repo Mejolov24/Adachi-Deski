@@ -13,6 +13,8 @@ config_version=5
 config/name="Adachi deski"
 run/main_scene="uid://v6rt5jygthto"
 config/features=PackedStringArray("4.7", "Mobile")
+run/max_fps=60
+run/low_processor_mode=true
 config/icon="res://icon.svg"
 
 [autoload]
@@ -47,6 +49,7 @@ sensors/enable_accelerometer=true
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
+textures/vram_compression/import_s3tc_bptc=true
 textures/vram_compression/import_etc2_astc=true
 textures/decals/filter=0
 textures/light_projectors/filter=0
