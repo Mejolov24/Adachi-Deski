@@ -16,14 +16,8 @@ var _base_bottom: float
 var _current_offset: Vector2 = Vector2.ZERO
 var _is_animating: bool = false
 var _tweener: Tween
-var _timer: Timer
 
 func _ready() -> void:
-	_timer = Timer.new()
-	_timer.one_shot = true
-	_timer.timeout.connect(_hide_anim)
-	add_child(_timer)
-
 	if target:
 		await get_tree().process_frame
 		_capture_base_offsets(Vector2.ZERO)
@@ -47,25 +41,15 @@ func _capture_base_offsets(applied_offset: Vector2) -> void:
 
 func set_value(value: bool) -> void:
 	if value:
-		TravelA()
-	else:
 		TravelB()
+	else:
+		TravelA()
 
 func TravelA() -> void:
-	if not target: return
-	_timer.stop()
-	_tween_to_offset(offset_A, false)
+	_tween_to_offset(offset_A)
 
 func TravelB() -> void:
-	if not target: return
-	
-	if hide_timeout <= 0.0:
-		_hide_anim()
-	else:
-		_timer.start(hide_timeout)
-
-func _hide_anim() -> void:
-	_tween_to_offset(offset_B, true)
+	_tween_to_offset(offset_B)
 
 func _apply_offset(delta: Vector2) -> void:
 	_current_offset = delta
@@ -74,7 +58,7 @@ func _apply_offset(delta: Vector2) -> void:
 	target.offset_right = _base_right + delta.x
 	target.offset_bottom = _base_bottom + delta.y
 
-func _tween_to_offset(delta: Vector2, hide_after: bool) -> void:
+func _tween_to_offset(delta: Vector2) -> void:
 	_kill_tween()
 	_is_animating = true
 	_current_offset = delta

@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://n0ygt0rfrspb" path="res://resources/audio/rei/mhm.wav" id="10_pbk7b"]
 [ext_resource type="AudioStream" uid="uid://dkd0lwcng321t" path="res://resources/audio/rei/mhm_2.wav" id="11_6rkvh"]
 [ext_resource type="Script" uid="uid://behd38ssqwtu2" path="res://resources/scripts/Main_rei.gd" id="12_3c6fr"]
+[ext_resource type="Script" uid="uid://lvm4kp6wwht2" path="res://resources/scripts/ControlBoundaryCollision.gd" id="13_5afd1"]
 [ext_resource type="Texture2D" uid="uid://dnsbib8xn6lgp" path="res://resources/queen/headless rei.png" id="13_t0xxm"]
 [ext_resource type="Texture2D" uid="uid://b0yd10cqwo5mr" path="res://resources/queen/head(1).png" id="14_na0sl"]
 [ext_resource type="Texture2D" uid="uid://00a5ucguixom" path="res://resources/queen/eyes/closed.png" id="15_0i50n"]
@@ -35,7 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://hltnrxfcydvo" path="res://resources/scenes/fancy_slider.tscn" id="28_p2xr3"]
 [ext_resource type="AudioStream" uid="uid://dgki7081ay4ha" path="res://resources/audio/explosion.wav" id="29_gx2h2"]
 [ext_resource type="Texture2D" uid="uid://cka4l4twqjnao" path="res://resources/sprites/explosion.png" id="30_ec2yh"]
-[ext_resource type="Script" uid="uid://cw882gu1ifd2p" path="res://resources/scripts/v_box_container.gd" id="36_3twjc"]
+[ext_resource type="Script" uid="uid://cw882gu1ifd2p" path="res://resources/scripts/TweenedContainer.gd" id="36_3twjc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8a7rb"]
 animations = [{
@@ -205,19 +206,8 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l083t"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_08p63"]
-normal = Vector2(-1, 0)
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kek77"]
-normal = Vector2(1, 0)
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4c57u"]
-normal = Vector2(0, 1)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nn8ea"]
-size = Vector2(130, 130)
+size = Vector2(263, 130)
 
 [node name="Control" type="Control" unique_id=1716546141 node_paths=PackedStringArray("rei", "pat_area", "pat_bar", "food_bar", "explosion_gfx", "chiken_bucket", "rei_audio", "other_audio", "karage_container")]
 layout_mode = 3
@@ -243,116 +233,16 @@ rei_sounds = Array[AudioStream]([ExtResource("5_gx2h2"), ExtResource("6_3twjc"),
 eat_sounds_2 = Array[AudioStream]([ExtResource("10_pbk7b"), ExtResource("11_6rkvh")])
 metadata/_edit_use_anchors_ = true
 
-[node name="Settings_bar" type="Panel" parent="." unique_id=1966772484 node_paths=PackedStringArray("root", "happyness_decay", "happyness_max", "food_decay", "food_max", "chiken_fix", "flip")]
+[node name="ControlBoundaryCollision" type="Control" parent="." unique_id=196742540]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -96.0
-offset_top = -240.0
-offset_right = 88.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-theme = ExtResource("24_8xdpb")
-script = ExtResource("28_6l1uu")
-root = NodePath("..")
-happyness_decay = NodePath("happiness_decay")
-happyness_max = NodePath("max_happiness")
-food_decay = NodePath("hungriness_decay")
-food_max = NodePath("max_hunger")
-chiken_fix = NodePath("CheckButton")
-flip = NodePath("flip")
-
-[node name="CheckButton" type="CheckButton" parent="Settings_bar" unique_id=580823006]
-layout_mode = 0
-anchor_left = 0.04347826
-anchor_top = 0.86845833
-anchor_right = 0.98913044
-anchor_bottom = 0.9684583
-theme = ExtResource("24_8xdpb")
-button_pressed = true
-text = "Chiken explosion fix"
-alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="flip" type="CheckButton" parent="Settings_bar" unique_id=1798239587]
-layout_mode = 0
-anchor_left = 0.3043478
-anchor_top = 0.73512495
-anchor_right = 0.7336956
-anchor_bottom = 0.83929163
-text = "Flip"
-alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="happiness_decay" parent="Settings_bar" unique_id=623857584 instance=ExtResource("28_p2xr3")]
-layout_mode = 0
-anchor_left = 0.08695652
-anchor_top = 0.13512497
-anchor_right = 0.95652175
-anchor_bottom = 0.20179163
-offset_right = 0.0
-offset_bottom = 0.0
-min_value = 1.0
-max_value = 48.0
-step = 0.0
-value = 12.0
-Name = "Happiness decay"
-decimal_places = 0
-metadata/_edit_use_anchors_ = true
-
-[node name="hungriness_decay" parent="Settings_bar" unique_id=24469732 instance=ExtResource("28_p2xr3")]
-layout_mode = 0
-anchor_left = 0.08695652
-anchor_top = 0.30179164
-anchor_right = 0.95652175
-anchor_bottom = 0.3684583
-offset_right = 0.0
-offset_bottom = 0.0
-min_value = 1.0
-max_value = 64.0
-step = 0.0
-Name = "Hungriness decay"
-decimal_places = 0
-metadata/_edit_use_anchors_ = true
-
-[node name="max_hunger" parent="Settings_bar" unique_id=551293562 instance=ExtResource("28_p2xr3")]
-layout_mode = 0
-anchor_left = 0.08695652
-anchor_top = 0.4684583
-anchor_right = 0.95652175
-anchor_bottom = 0.53512496
-offset_right = 0.0
-offset_bottom = 0.0
-min_value = 128.0
-max_value = 1024.0
-step = 0.0
-value = 412.0
-Name = "Max hunger"
-decimal_places = 0
-metadata/_edit_use_anchors_ = true
-
-[node name="max_happiness" parent="Settings_bar" unique_id=792060433 instance=ExtResource("28_p2xr3")]
-layout_mode = 0
-anchor_left = 0.08695652
-anchor_top = 0.635125
-anchor_right = 0.95652175
-anchor_bottom = 0.70179164
-offset_right = 0.0
-offset_bottom = 0.0
-min_value = 128.0
-max_value = 1024.0
-step = 412.0
-value = 540.0
-Name = "Max happiness"
-decimal_places = 0
-metadata/_edit_use_anchors_ = true
-
-[node name="UITweener" type="Node" parent="Settings_bar" unique_id=618709110 node_paths=PackedStringArray("target")]
-script = ExtResource("26_d3onx")
-target = NodePath("..")
-offset_B = Vector2(0, 248)
-transition = 4
-metadata/_custom_type_script = "uid://br2m6xe1poawt"
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("13_5afd1")
+metadata/_custom_type_script = "uid://lvm4kp6wwht2"
 
 [node name="Rei" type="Control" parent="." unique_id=1030829229 node_paths=PackedStringArray("eyes", "mouths", "blush", "head")]
 layout_mode = 1
@@ -486,7 +376,7 @@ theme = ExtResource("24_8xdpb")
 texture_filter = 1
 position = Vector2(11, 11)
 texture = ExtResource("25_t2kn5")
-hframes = 5
+hframes = 8
 region_rect = Rect2(0, 0, 24, 0)
 
 [node name="food" type="Panel" parent="." unique_id=994740638]
@@ -505,27 +395,9 @@ theme = ExtResource("24_8xdpb")
 texture_filter = 1
 position = Vector2(12, 12)
 texture = ExtResource("25_t2kn5")
-hframes = 5
+hframes = 8
 frame = 1
 region_rect = Rect2(0, 0, 24, 0)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1706994786]
-
-[node name="bottom" type="CollisionShape2D" parent="StaticBody2D" unique_id=917837673]
-position = Vector2(128, 576)
-shape = SubResource("WorldBoundaryShape2D_l083t")
-
-[node name="right" type="CollisionShape2D" parent="StaticBody2D" unique_id=1332448573]
-position = Vector2(256, 256)
-shape = SubResource("WorldBoundaryShape2D_08p63")
-
-[node name="left" type="CollisionShape2D" parent="StaticBody2D" unique_id=1848864426]
-position = Vector2(0, 256)
-shape = SubResource("WorldBoundaryShape2D_kek77")
-
-[node name="top" type="CollisionShape2D" parent="StaticBody2D" unique_id=1952805548]
-position = Vector2(128, 0)
-shape = SubResource("WorldBoundaryShape2D_4c57u")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=896156024]
 max_polyphony = 4
@@ -552,12 +424,13 @@ theme = ExtResource("24_8xdpb")
 position = Vector2(-136, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chiken_Bucket/Chiken_Bucket_Area" unique_id=965453747]
-position = Vector2(63, 63)
+position = Vector2(129.5, 63)
 shape = SubResource("RectangleShape2D_nn8ea")
 
 [node name="UITweener" type="Node" parent="Chiken_Bucket/Chiken_Bucket_Area" unique_id=1837903359 node_paths=PackedStringArray("target")]
 script = ExtResource("26_d3onx")
 target = NodePath("../..")
+offset_B = Vector2(-128, 0)
 duration = 0.6
 hide_timeout = 4.0
 metadata/_custom_type_script = "uid://br2m6xe1poawt"
@@ -569,6 +442,63 @@ texture = ExtResource("27_w4s5m")
 
 [node name="karage_container" type="Node2D" parent="." unique_id=725623971]
 
+[node name="TweenedContainer" type="Control" parent="." unique_id=2083755650]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+mouse_filter = 1
+theme = ExtResource("24_8xdpb")
+script = ExtResource("36_3twjc")
+metadata/_custom_type_script = "uid://cw882gu1ifd2p"
+
+[node name="Settings" type="Button" parent="TweenedContainer" unique_id=45606853]
+show_behind_parent = true
+layout_mode = 0
+offset_top = 48.0
+offset_right = 40.0
+offset_bottom = 88.0
+toggle_mode = true
+
+[node name="icon" type="Sprite2D" parent="TweenedContainer/Settings" unique_id=779414662]
+texture_filter = 1
+position = Vector2(19.999998, 20)
+scale = Vector2(1.6666667, 1.6666667)
+texture = ExtResource("25_t2kn5")
+hframes = 8
+frame = 5
+
+[node name="clothing" type="Button" parent="TweenedContainer" unique_id=736762260]
+layout_mode = 0
+offset_top = 96.0
+offset_right = 40.0
+offset_bottom = 136.0
+
+[node name="icon" type="Sprite2D" parent="TweenedContainer/clothing" unique_id=482814602]
+texture_filter = 1
+position = Vector2(19.999998, 20)
+scale = Vector2(1.6666667, 1.6666667)
+texture = ExtResource("25_t2kn5")
+hframes = 8
+frame = 6
+
+[node name="games" type="Button" parent="TweenedContainer" unique_id=1998823980]
+layout_mode = 0
+offset_top = 144.0
+offset_right = 40.0
+offset_bottom = 184.0
+
+[node name="icon" type="Sprite2D" parent="TweenedContainer/games" unique_id=1531418853]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(1.6666667, 1.6666667)
+texture = ExtResource("25_t2kn5")
+hframes = 8
+frame = 7
+
 [node name="Menu" type="Button" parent="." unique_id=870449434]
 layout_mode = 1
 anchors_preset = 1
@@ -579,27 +509,141 @@ offset_bottom = 40.0
 grow_horizontal = 0
 theme = ExtResource("24_8xdpb")
 toggle_mode = true
-script = ExtResource("36_3twjc")
+icon_alignment = 1
+expand_icon = true
 
-[node name="Settings" type="Button" parent="Menu" unique_id=45606853]
-show_behind_parent = true
-layout_mode = 0
-offset_top = 48.0
-offset_right = 40.0
-offset_bottom = 88.0
-mouse_filter = 1
-
-[node name="Sprite2D" type="Sprite2D" parent="Menu/Settings" unique_id=779414662]
+[node name="icon" type="Sprite2D" parent="Menu" unique_id=56324497]
 texture_filter = 1
-position = Vector2(19.999998, 20)
+position = Vector2(19, 19)
 scale = Vector2(1.6666667, 1.6666667)
 texture = ExtResource("25_t2kn5")
-hframes = 5
+hframes = 8
 frame = 4
 
-[connection signal="toggled" from="Settings_bar/CheckButton" to="." method="_on_check_button_toggled"]
-[connection signal="toggled" from="Settings_bar/flip" to="." method="_on_flip_toggled"]
-[connection signal="mouse_entered" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="show_ui"]
-[connection signal="mouse_exited" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="hide_ui"]
-[connection signal="toggled" from="Menu" to="Menu" method="SetState"]
-[connection signal="toggled" from="Menu/Settings" to="Settings_bar/UITweener" method="set_value"]
+[node name="Menus GUI" type="Control" parent="." unique_id=617064354]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Settings_bar" type="Panel" parent="Menus GUI" unique_id=1966772484 node_paths=PackedStringArray("root", "happyness_decay", "happyness_max", "food_decay", "food_max", "chiken_fix", "flip")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -88.0
+offset_top = -240.0
+offset_right = 96.0
+grow_horizontal = 2
+theme = ExtResource("24_8xdpb")
+script = ExtResource("28_6l1uu")
+root = NodePath("../..")
+happyness_decay = NodePath("happiness_decay")
+happyness_max = NodePath("max_happiness")
+food_decay = NodePath("hungriness_decay")
+food_max = NodePath("max_hunger")
+chiken_fix = NodePath("CheckButton")
+flip = NodePath("flip")
+
+[node name="CheckButton" type="CheckButton" parent="Menus GUI/Settings_bar" unique_id=580823006]
+layout_mode = 0
+anchor_left = 0.04347826
+anchor_top = 0.86845833
+anchor_right = 0.98913044
+anchor_bottom = 0.9684583
+theme = ExtResource("24_8xdpb")
+button_pressed = true
+text = "Chiken explosion fix"
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="flip" type="CheckButton" parent="Menus GUI/Settings_bar" unique_id=1798239587]
+layout_mode = 0
+anchor_left = 0.3043478
+anchor_top = 0.73512495
+anchor_right = 0.7336956
+anchor_bottom = 0.83929163
+text = "Flip"
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="happiness_decay" parent="Menus GUI/Settings_bar" unique_id=623857584 instance=ExtResource("28_p2xr3")]
+layout_mode = 0
+anchor_left = 0.08695652
+anchor_top = 0.13512497
+anchor_right = 0.95652175
+anchor_bottom = 0.20179163
+offset_right = 0.0
+offset_bottom = 0.0
+min_value = 1.0
+max_value = 48.0
+step = 0.0
+value = 12.0
+Name = "Happiness decay"
+decimal_places = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="hungriness_decay" parent="Menus GUI/Settings_bar" unique_id=24469732 instance=ExtResource("28_p2xr3")]
+layout_mode = 0
+anchor_left = 0.08695652
+anchor_top = 0.30179164
+anchor_right = 0.95652175
+anchor_bottom = 0.3684583
+offset_right = 0.0
+offset_bottom = 0.0
+min_value = 1.0
+max_value = 64.0
+step = 0.0
+Name = "Hungriness decay"
+decimal_places = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="max_hunger" parent="Menus GUI/Settings_bar" unique_id=551293562 instance=ExtResource("28_p2xr3")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08695652
+anchor_top = 0.4684583
+anchor_right = 0.95652175
+anchor_bottom = 0.53512496
+offset_right = 0.0
+offset_bottom = 0.0
+min_value = 128.0
+max_value = 1024.0
+step = 0.0
+value = 412.0
+Name = "Max hunger"
+decimal_places = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="max_happiness" parent="Menus GUI/Settings_bar" unique_id=792060433 instance=ExtResource("28_p2xr3")]
+layout_mode = 0
+anchor_left = 0.08695652
+anchor_top = 0.635125
+anchor_right = 0.95652175
+anchor_bottom = 0.70179164
+offset_right = 0.0
+offset_bottom = 0.0
+min_value = 128.0
+max_value = 1024.0
+step = 412.0
+value = 540.0
+Name = "Max happiness"
+decimal_places = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="UITweener" type="Node" parent="Menus GUI/Settings_bar" unique_id=618709110 node_paths=PackedStringArray("target")]
+script = ExtResource("26_d3onx")
+target = NodePath("..")
+offset_B = Vector2(0, 248)
+transition = 4
+metadata/_custom_type_script = "uid://br2m6xe1poawt"
+
+[connection signal="mouse_entered" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="TravelB"]
+[connection signal="mouse_exited" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="TravelA"]
+[connection signal="toggled" from="TweenedContainer/Settings" to="Menus GUI/Settings_bar/UITweener" method="set_value"]
+[connection signal="toggled" from="Menu" to="TweenedContainer" method="SetState"]
+[connection signal="toggled" from="Menus GUI/Settings_bar/CheckButton" to="." method="_on_check_button_toggled"]
+[connection signal="toggled" from="Menus GUI/Settings_bar/flip" to="." method="_on_flip_toggled"]

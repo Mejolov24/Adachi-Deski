@@ -16,6 +16,7 @@ extends Control
 @export var karage_container : Node
 
 @export_group("Parameters")
+@export var accelerometer_tilt : bool = false
 
 @export var pat_threshold : float = 412.0   # The threshold required to trigger pat()
 @export var pat_hard_cap : float = 412.0  # If pat'ed faster than this, doesnt count (to prevent accidental pats)
@@ -162,7 +163,18 @@ func setup_pat_area():
 func _ready() -> void:
 	setup_pat_area()
 	chiken_bucket.button_down.connect(spawn_chiken)
-	resized.connect(_on_resized)
+
+func update_global_tilt() -> void:
+	var accel := Input.get_accelerometer()
+	var tilt := Vector2(accel.x, -accel.y)
+	
+	tilt = tilt.limit_length(9.8) / 9.8
+
+	var space := get_world_2d().space
+	var direction := tilt.normalized() if tilt.length() > 0.0 else Vector2.ZERO
+	var magnitude := tilt.length()
+	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY_VECTOR, direction)
+	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY, magnitude)
 
 func _process(delta: float) -> void:
 	if is_mouse_inside: mouse_speed = Input.get_last_mouse_velocity().length()
@@ -171,13 +183,5 @@ func _process(delta: float) -> void:
 	pat_process(mouse_speed,delta);
 	eat_process(delta)
 
-## scaling of the world border
-func _on_resized() -> void:
-	var rect := get_viewport().get_visible_rect()
-	var w := rect.size.x
-	var h := rect.size.y
-	
-	$StaticBody2D/left.position = Vector2(rect.position.x, h * 0.5)
-	$StaticBody2D/right.position = Vector2(rect.position.x + w, h * 0.5)
-	$StaticBody2D/top.position = Vector2(w * 0.5, rect.position.y)
-	$StaticBody2D/bottom.position = Vector2(w * 0.5, rect.position.y + h)
+func _physics_process(_delta: float) -> void:
+	if(accelerometer_tilt): update_global_tilt()

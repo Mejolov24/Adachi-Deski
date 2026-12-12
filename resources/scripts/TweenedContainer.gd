@@ -14,7 +14,7 @@ func _ready() -> void:
 		var ui_tweener : ControlTweener = ControlTweener.new()
 		ui_tweener.target = child
 		child.add_child(ui_tweener)
-		ui_tweener.offset_B = -child.position
+		ui_tweener.offset_A = -child.position
 		_tweeners[child] = ui_tweener
 		ui_tweener.duration = 0.0
 		ui_tweener.set_value(false)

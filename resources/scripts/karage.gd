@@ -16,9 +16,6 @@ extends RigidBody2D
 @export var gravity_strength: float = 980.0
 @export var disable_chiken_fix : bool = false
 
-@export var tilt_deadzone: float = 0.25
-const tilt_enabled : bool = true
-
 var delete_timer : Timer
 var delete_tween : Tween
 
@@ -49,8 +46,6 @@ func _ready() -> void:
 	if(disable_chiken_fix): return
 	delete_timer.start()
 	
-	if(tilt_enabled): gravity_scale = 0.0
-	else: gravity_scale = 1.0
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -62,20 +57,7 @@ func _input(event: InputEvent) -> void:
 				holding = false
 				particles.emitting = false
 
-func handle_gravity_tilt():
-	if(!tilt_enabled): return
-	var accel := Input.get_accelerometer()
-	var tilt := Vector2(accel.x, -accel.y)
-	if tilt.length() < tilt_deadzone:
-		const tilt_enabled : bool = false
-		tilt = Vector2.ZERO
-	else:
-		tilt = tilt.limit_length(9.8) / 9.8
-	var custom_gravity := tilt * gravity_strength
-	apply_central_force(custom_gravity * mass)
-
 func _physics_process(_delta: float) -> void:
-	handle_gravity_tilt()
 	if(!holding) : return
 	var mouse_pos = get_global_mouse_position()
 	var direction = mouse_pos - global_position
@@ -83,6 +65,5 @@ func _physics_process(_delta: float) -> void:
 	force -= linear_velocity * damping
 	
 	apply_central_force(force)
-
 	if linear_velocity.length() > max_speed:
 		linear_velocity = linear_velocity.normalized() * max_speed
