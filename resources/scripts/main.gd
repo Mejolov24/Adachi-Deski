@@ -2,6 +2,7 @@ class_name DeskiMain
 extends Control
 @export_group("Nodes")
 @export var rei : ReiAnimationHandler
+@export var she_did_it : TextureRect
 
 @export var pat_area : Area2D
 @export var pat_bar : ProgressBar

@@ -12,7 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://cevqfsbonm0v3" path="res://resources/audio/rei/mah_2.wav" id="9_bw543"]
 [ext_resource type="AudioStream" uid="uid://n0ygt0rfrspb" path="res://resources/audio/rei/mhm.wav" id="10_pbk7b"]
 [ext_resource type="AudioStream" uid="uid://dkd0lwcng321t" path="res://resources/audio/rei/mhm_2.wav" id="11_6rkvh"]
-[ext_resource type="Script" uid="uid://behd38ssqwtu2" path="res://resources/sprites/Main_rei.gd" id="12_3c6fr"]
+[ext_resource type="Script" uid="uid://behd38ssqwtu2" path="res://resources/scripts/Main_rei.gd" id="12_3c6fr"]
 [ext_resource type="Texture2D" uid="uid://dnsbib8xn6lgp" path="res://resources/queen/headless rei.png" id="13_t0xxm"]
 [ext_resource type="Texture2D" uid="uid://b0yd10cqwo5mr" path="res://resources/queen/head(1).png" id="14_na0sl"]
 [ext_resource type="Texture2D" uid="uid://00a5ucguixom" path="res://resources/queen/eyes/closed.png" id="15_0i50n"]
@@ -25,10 +25,12 @@
 [ext_resource type="Texture2D" uid="uid://cdobo6xgqeu0r" path="res://resources/queen/mouths/mouth2.png" id="22_icbt4"]
 [ext_resource type="Texture2D" uid="uid://ctr6gwbousatv" path="res://resources/queen/Blush-PNG-Image-4236389481.png" id="23_xemqt"]
 [ext_resource type="Theme" uid="uid://bjxy148vot7yt" path="res://resources/theme.tres" id="24_8xdpb"]
+[ext_resource type="Texture2D" uid="uid://bhu6eg0s37d8p" path="res://resources/sprites/patpat.png" id="25_6ktyc"]
 [ext_resource type="Texture2D" uid="uid://dvk1q6gno1yb6" path="res://resources/sprites/icon_spritesheet.png" id="25_t2kn5"]
-[ext_resource type="Script" uid="uid://br2m6xe1poawt" path="res://resources/sprites/UI_tweener.gd" id="26_d3onx"]
+[ext_resource type="Script" uid="uid://br2m6xe1poawt" path="res://resources/scripts/UI_tweener.gd" id="26_d3onx"]
+[ext_resource type="Script" uid="uid://rttrxk5h72bv" path="res://resources/scenes/PatHandler.gd" id="27_gx2h2"]
 [ext_resource type="Texture2D" uid="uid://4x2unforb3nh" path="res://resources/sprites/chiken_bucket.png" id="27_w4s5m"]
-[ext_resource type="Script" uid="uid://cqy0apvw35voa" path="res://resources/sprites/settings.gd" id="28_6l1uu"]
+[ext_resource type="Script" uid="uid://cqy0apvw35voa" path="res://resources/scripts/settings.gd" id="28_6l1uu"]
 [ext_resource type="PackedScene" uid="uid://hltnrxfcydvo" path="res://resources/scenes/fancy_slider.tscn" id="28_p2xr3"]
 [ext_resource type="Texture2D" uid="uid://cka4l4twqjnao" path="res://resources/sprites/explosion.png" id="30_ec2yh"]
 [ext_resource type="Script" uid="uid://v5yhtyq8hqgh" path="res://resources/scripts/sprite_player.gd" id="31_mdfju"]
@@ -119,6 +121,68 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_4c57u"]
 radius = 48.0
 
+[sub_resource type="Animation" id="Animation_6ktyc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PatHandler:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.32, 0.32)]
+}
+
+[sub_resource type="Animation" id="Animation_4qhyj"]
+resource_name = "pat"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PatHandler:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.32, 0.32), Vector2(0.32, 0.31), Vector2(0.32, 0.32)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gx2h2"]
+_data = {
+&"RESET": SubResource("Animation_6ktyc"),
+&"pat": SubResource("Animation_4qhyj")
+}
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nn8ea"]
 bg_color = Color(1, 0, 0, 1)
 border_width_right = 2
@@ -153,7 +217,7 @@ normal = Vector2(0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nn8ea"]
 size = Vector2(130, 130)
 
-[node name="Control" type="Control" unique_id=1716546141 node_paths=PackedStringArray("rei", "pat_area", "pat_bar", "food_bar", "chiken_bucket", "rei_audio", "other_audio", "karage_container", "explosion_gfx")]
+[node name="Control" type="Control" unique_id=1716546141 node_paths=PackedStringArray("rei", "she_did_it", "pat_area", "pat_bar", "food_bar", "chiken_bucket", "rei_audio", "other_audio", "karage_container", "explosion_gfx")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -163,6 +227,7 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_1iwgk")
 rei = NodePath("Rei")
+she_did_it = NodePath("")
 pat_area = NodePath("Rei/pat_area")
 pat_bar = NodePath("pat_bar")
 food_bar = NodePath("food_bar")
@@ -171,13 +236,13 @@ chiken_scenes = Array[PackedScene]([ExtResource("2_1iwgk"), ExtResource("3_x3fnh
 rei_audio = NodePath("AudioStreamPlayer")
 other_audio = NodePath("AudioStreamPlayer2")
 karage_container = NodePath("karage_container")
-explosion_gfx = NodePath("QuickSpritePlayer")
+explosion_gfx = NodePath("Rei/ExplosionGFX")
 eat_sounds = Array[AudioStream]([ExtResource("3_6ktyc"), ExtResource("4_4qhyj")])
 rei_sounds = Array[AudioStream]([ExtResource("5_gx2h2"), ExtResource("6_3twjc"), ExtResource("7_5afd1"), ExtResource("8_rxxc4"), ExtResource("9_bw543")])
 eat_sounds_2 = Array[AudioStream]([ExtResource("10_pbk7b"), ExtResource("11_6rkvh")])
 metadata/_edit_use_anchors_ = true
 
-[node name="Rei" type="Control" parent="." unique_id=1030829229 node_paths=PackedStringArray("eyes", "mouths", "blush")]
+[node name="Rei" type="Control" parent="." unique_id=1030829229 node_paths=PackedStringArray("eyes", "mouths", "blush", "head")]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -190,20 +255,38 @@ script = ExtResource("12_3c6fr")
 eyes = NodePath("Body/Head/Eyes")
 mouths = NodePath("Body/Head/mouths")
 blush = NodePath("Body/Head/blush")
+head = NodePath("Body/Head")
+
+[node name="ExplosionGFX" type="Sprite2D" parent="Rei" unique_id=1461657486]
+z_index = 255
+position = Vector2(8, -368)
+scale = Vector2(5, 5)
+texture = ExtResource("30_ec2yh")
+hframes = 5
+vframes = 4
+frame = 19
+script = ExtResource("31_mdfju")
+FPS = 8
+start_frame = 8
+end_frame = 19
+metadata/_custom_type_script = "uid://v5yhtyq8hqgh"
 
 [node name="Body" type="Sprite2D" parent="Rei" unique_id=1688122891]
-position = Vector2(0, -200)
+position = Vector2(0, 32)
 scale = Vector2(0.32, 0.32)
 texture = ExtResource("13_t0xxm")
+offset = Vector2(0, -735)
 
 [node name="Head" type="Sprite2D" parent="Rei/Body" unique_id=1465407834]
-position = Vector2(-29, -911)
+position = Vector2(-28.125, -1646.875)
+scale = Vector2(1, 1.0052084)
+skew = 0.008854265
 texture = ExtResource("14_na0sl")
 offset = Vector2(-0.99, -0.5)
 
 [node name="Eyes" type="AnimatedSprite2D" parent="Rei/Body/Head" unique_id=765599414]
 sprite_frames = SubResource("SpriteFrames_8a7rb")
-animation = &"normal"
+animation = &"happy"
 
 [node name="mouths" type="AnimatedSprite2D" parent="Rei/Body/Head" unique_id=661582533]
 sprite_frames = SubResource("SpriteFrames_f3r87")
@@ -220,11 +303,22 @@ skew = 0.48694694
 texture = ExtResource("23_xemqt")
 
 [node name="pat_area" type="Area2D" parent="Rei" unique_id=521267161 groups=["food"]]
-position = Vector2(-8, -488)
+position = Vector2(-8, -496)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rei/pat_area" unique_id=614655796]
-position = Vector2(0, -10)
 shape = SubResource("CircleShape2D_4c57u")
+
+[node name="PatHandler" type="Sprite2D" parent="Rei" unique_id=135953467 node_paths=PackedStringArray("deski", "area", "player")]
+position = Vector2(0, -512)
+texture = ExtResource("25_6ktyc")
+hframes = 5
+script = ExtResource("27_gx2h2")
+deski = NodePath("../..")
+area = NodePath("../pat_area")
+player = NodePath("../PatAnimation")
+
+[node name="PatAnimation" type="AnimationPlayer" parent="Rei" unique_id=1194467841]
+libraries/ = SubResource("AnimationLibrary_gx2h2")
 
 [node name="pat_bar" type="ProgressBar" parent="." unique_id=1355460743]
 layout_mode = 1
@@ -494,19 +588,6 @@ show_offset = Vector2(0, 248)
 transition = 4
 hide_timeout = 0.0
 metadata/_custom_type_script = "uid://br2m6xe1poawt"
-
-[node name="QuickSpritePlayer" type="Sprite2D" parent="." unique_id=1461657486]
-position = Vector2(136, 208.00002)
-scale = Vector2(5, 5)
-texture = ExtResource("30_ec2yh")
-hframes = 5
-vframes = 4
-frame = 19
-script = ExtResource("31_mdfju")
-FPS = 8
-start_frame = 8
-end_frame = 19
-metadata/_custom_type_script = "uid://v5yhtyq8hqgh"
 
 [connection signal="mouse_entered" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="show_ui"]
 [connection signal="mouse_exited" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="hide_ui"]

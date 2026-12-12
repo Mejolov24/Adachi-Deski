@@ -5,6 +5,7 @@ extends Control
 @export var eyes : AnimatedSprite2D
 @export var mouths : AnimatedSprite2D
 @export var blush : Sprite2D
+@export var head : Sprite2D
 
 @export_group("Parameters")
 @export var min_blink_interval : float = 4.0
