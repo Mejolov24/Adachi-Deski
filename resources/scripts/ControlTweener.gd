@@ -1,13 +1,13 @@
-class_name UITweener
+class_name ControlTweener
 extends Node
 
 @export var target: Control
-@export var hide_offset: Vector2 = Vector2.ZERO
-@export var show_offset: Vector2 = Vector2.ZERO
+@export var offset_A: Vector2 = Vector2.ZERO
+@export var offset_B: Vector2 = Vector2.ZERO
 @export var duration: float = 0.35
 @export var easing: Tween.EaseType = Tween.EASE_OUT
 @export var transition: Tween.TransitionType = Tween.TRANS_CUBIC
-@export var hide_timeout: float = 1.0
+@export var hide_timeout: float = 0
 
 var _base_left: float
 var _base_top: float
@@ -28,7 +28,7 @@ func _ready() -> void:
 		await get_tree().process_frame
 		_capture_base_offsets(Vector2.ZERO)
 		target.resized.connect(_on_target_resized)
-		_apply_offset(hide_offset)
+		_apply_offset(offset_A)
 
 func _on_target_resized() -> void:
 	if not target or _is_animating:
@@ -47,16 +47,16 @@ func _capture_base_offsets(applied_offset: Vector2) -> void:
 
 func set_value(value: bool) -> void:
 	if value:
-		show_ui()
+		TravelA()
 	else:
-		hide_ui()
+		TravelB()
 
-func show_ui() -> void:
+func TravelA() -> void:
 	if not target: return
 	_timer.stop()
-	_tween_to_offset(show_offset, false)
+	_tween_to_offset(offset_A, false)
 
-func hide_ui() -> void:
+func TravelB() -> void:
 	if not target: return
 	
 	if hide_timeout <= 0.0:
@@ -65,7 +65,7 @@ func hide_ui() -> void:
 		_timer.start(hide_timeout)
 
 func _hide_anim() -> void:
-	_tween_to_offset(hide_offset, true)
+	_tween_to_offset(offset_B, true)
 
 func _apply_offset(delta: Vector2) -> void:
 	_current_offset = delta
