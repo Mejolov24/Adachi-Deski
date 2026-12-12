@@ -3,7 +3,7 @@ extends Sprite2D
 @export var deski : DeskiMain
 @export var area : Area2D
 @export var player : AnimationPlayer
-@export var max_distance : int = 20
+
 @export var speed_divisor : float = 312.0
 @export var smoothing_speed : float = 4.0
 @export var explosion_speed_trigger : int = 20
@@ -23,6 +23,7 @@ func _input(event: InputEvent) -> void:
 					deski.rei.set_eyes("happy")
 					deski.rei.set_mouth("eat")
 					player.play("pat")
+					
 					visible = true
 			elif(patting):
 				patting = false
@@ -59,7 +60,7 @@ func _process(delta: float) -> void:
 	var weight : float = 1.0 - exp(-smoothing_speed * delta)
 	smoothed_speed_scale = lerpf(smoothed_speed_scale, target_speed_scale, weight)
 	player.speed_scale = smoothed_speed_scale
-	
-	if(smoothed_speed_scale > 4) :deski.rei.set_eyes("happy")
-	deski.pat_accumulation += (target_speed_scale * delta) +1
+	if(smoothed_speed_scale > 2) :deski.rei.set_eyes("happy")
+	else:deski.rei.set_eyes("happy_2")
+	deski.pat_accumulation += ((target_speed_scale/2)+1 * delta)
 	if(smoothed_speed_scale >= explosion_speed_trigger): deski.explosion_gfx.explode()

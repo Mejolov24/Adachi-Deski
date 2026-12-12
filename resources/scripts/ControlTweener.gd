@@ -4,7 +4,7 @@ extends Node
 @export var target: Control
 @export var offset_A: Vector2 = Vector2.ZERO
 @export var offset_B: Vector2 = Vector2.ZERO
-@export var duration: float = 0.35
+@export var duration: float = 0.5
 @export var easing: Tween.EaseType = Tween.EASE_OUT
 @export var transition: Tween.TransitionType = Tween.TRANS_CUBIC
 @export var hide_timeout: float = 0

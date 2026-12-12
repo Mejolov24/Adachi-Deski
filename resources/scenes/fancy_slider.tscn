@@ -11,7 +11,6 @@ min_value = 8.0
 max_value = 32.0
 value = 16.0
 script = ExtResource("2_u3am6")
-decimal_places = null
 
 [node name="name" type="Label" parent="." unique_id=1847962724]
 layout_mode = 1
@@ -42,7 +41,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_ipi1e")
-text = "16"
+text = "16.0"
 horizontal_alignment = 1
 vertical_alignment = 1
 

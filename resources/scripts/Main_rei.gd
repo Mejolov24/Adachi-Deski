@@ -6,11 +6,14 @@ extends Control
 @export var mouths : AnimatedSprite2D
 @export var blush : Sprite2D
 @export var head : Sprite2D
+@export var hand : Sprite2D
 
 @export_group("Parameters")
 @export var min_blink_interval : float = 4.0
 @export var max_blink_interval : float = 6.0
 @export var blink_duration : float = 0.12
+
+var flipped : bool = false
 
 var blink_timer : Timer
 var blush_tween : Tween
@@ -27,6 +30,8 @@ func set_blush(state):
 	blush_tween.tween_property(blush, "modulate:a",state,1)
 
 func flip(value: bool) -> void:
+	flipped = value
+	hand.flip_h = value
 	if(value): scale.x = -1
 	else: scale.x = 1
 

@@ -18,7 +18,6 @@ func chiken_fix_toggled(toggled_on: bool) -> void:
 		else:
 			child.delete_timer.stop()
 
-
 func _ready() -> void:
 	happyness_decay.value_changed.connect(func(value : float): root.pat_decay_rate = value)
 	happyness_max.value_changed.connect(func(value : float): root.pat_threshold = value)
@@ -26,4 +25,4 @@ func _ready() -> void:
 	food_max.value_changed.connect(func(value : float): root.eat_threshold = value)
 	
 	chiken_fix.toggled.connect(chiken_fix_toggled)
-	flip.toggled.connect(func(value : float): root.rei.flip(value))
+	flip.toggled.connect(root.rei.flip)

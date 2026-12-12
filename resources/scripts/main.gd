@@ -1,19 +1,23 @@
 class_name DeskiMain
 extends Control
 @export_group("Nodes")
+@export var main_gui : Node
+@export var menus_gui : Node
 @export var rei : ReiAnimationHandler
+@export var rei_sprite : Sprite2D
 
 @export var pat_area : Area2D
 @export var pat_bar : ProgressBar
 @export var food_bar : ProgressBar
 @export var explosion_gfx : SPAStreamer
+@export var karage_container : Node
+@export var chiken_bucket : Button
 
 @export_group("Resources")
-@export var chiken_bucket : Button
 @export var chiken_scenes : Array[PackedScene]
 @export var rei_audio : AudioStreamPlayer
 @export var other_audio : AudioStreamPlayer
-@export var karage_container : Node
+
 
 @export_group("Parameters")
 @export var accelerometer_tilt : bool = false
@@ -27,6 +31,7 @@ extends Control
 @export var disable_chiken_fix : bool = false
 const chiken_clear_threshold : int = 100
 var chiken_clear_in_progress : bool = false
+var auto_hide : bool = false
 
 @export var eat_threshold : float = 412.0   # The threshold required to trigger pat()
 @export var eat_decay_rate : float = 5   # How fast the accumulation drains per second when not moving fast enough
@@ -36,6 +41,8 @@ var chiken_clear_in_progress : bool = false
 @export var eat_sounds : Array[AudioStream]
 @export var rei_sounds : Array[AudioStream]
 @export var eat_sounds_2 : Array[AudioStream]
+
+var gravity : bool
 
 ## processes booleans
 var blinking_in_progress : bool = false
@@ -183,5 +190,39 @@ func _process(delta: float) -> void:
 	pat_process(mouse_speed,delta);
 	eat_process(delta)
 
+func set_gravity_enabled(enabled : bool):
+	gravity = enabled
+	if(enabled): return
+	var space := get_world_2d().space
+	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY, Vector2.ZERO)
+
+
 func _physics_process(_delta: float) -> void:
-	if(accelerometer_tilt): update_global_tilt()
+	if(accelerometer_tilt and !gravity): update_global_tilt()
+
+
+func set_borderless(toggled_on: bool) -> void:
+	get_window().borderless = toggled_on
+
+
+func set_always_on_top(toggled_on: bool) -> void:
+	get_window().always_on_top = toggled_on
+
+var UI_Hide_tween : Tween
+var ui_hidden : bool = false
+
+func set_hide_gui(value : bool):
+	if UI_Hide_tween and UI_Hide_tween.is_valid():
+		UI_Hide_tween.kill()
+	UI_Hide_tween = create_tween().set_parallel(true)
+	
+	UI_Hide_tween.tween_property(main_gui, "modulate:a",float(value),0.5).set_trans(Tween.TRANS_CUBIC)
+	UI_Hide_tween.tween_property(menus_gui, "modulate:a",float(value),0.5).set_trans(Tween.TRANS_CUBIC)
+
+func set_auto_hide_gui(value : bool):
+	if(value):
+		get_window().mouse_entered.connect(set_hide_gui.bind(true))
+		get_window(). mouse_exited.connect(set_hide_gui.bind(false))
+	else:
+		if(!get_window().mouse_entered.is_connected(set_hide_gui)): return
+		get_window().mouse_entered.disconnect(set_hide_gui)

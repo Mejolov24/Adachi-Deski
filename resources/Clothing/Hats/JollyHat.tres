@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ClothingBase" format=3 uid="uid://bt6vwelvytes6"]
+
+[ext_resource type="Script" uid="uid://d3emvewefslqn" path="res://resources/scripts/ClothingBase.gd" id="1_s3vbs"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_s3vbs"]
+size = Vector2(88, 56)
+
+[resource]
+script = ExtResource("1_s3vbs")
+Type = "Hat"
+name = "Jolly hat"
+texture = SubResource("PlaceholderTexture2D_s3vbs")
+metadata/_custom_type_script = "uid://d3emvewefslqn"
