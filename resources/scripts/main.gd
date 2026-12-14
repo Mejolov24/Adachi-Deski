@@ -221,7 +221,7 @@ func set_hide_gui(value : bool):
 func set_auto_hide_gui(value : bool):
 	if(value):
 		get_window().mouse_entered.connect(set_hide_gui.bind(true))
-		get_window(). mouse_exited.connect(set_hide_gui.bind(false))
+		get_window().mouse_exited.connect(set_hide_gui.bind(false))
 	else:
-		if(!get_window().mouse_entered.is_connected(set_hide_gui)): return
+		get_window().mouse_exited.disconnect(set_hide_gui)
 		get_window().mouse_entered.disconnect(set_hide_gui)
