@@ -42,7 +42,7 @@ var auto_hide : bool = false
 @export var rei_sounds : Array[AudioStream]
 @export var eat_sounds_2 : Array[AudioStream]
 
-var gravity : bool
+var gravity : bool = true
 
 ## processes booleans
 var blinking_in_progress : bool = false
@@ -169,18 +169,17 @@ func setup_pat_area():
 
 func _ready() -> void:
 	setup_pat_area()
-
 func update_global_tilt() -> void:
 	var accel := Input.get_accelerometer()
 	var tilt := Vector2(accel.x, -accel.y)
-	
 	tilt = tilt.limit_length(9.8) / 9.8
 
 	var space := get_world_2d().space
-	var direction := tilt.normalized() if tilt.length() > 0.0 else Vector2.ZERO
-	var magnitude := tilt.length()
+	var strength := tilt.length()
+	var direction := tilt.normalized() if strength > 0.0 else Vector2.DOWN
+
 	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY_VECTOR, direction)
-	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY, magnitude)
+	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY, strength * 980.0)
 
 func _process(delta: float) -> void:
 	if is_mouse_inside: mouse_speed = Input.get_last_mouse_velocity().length()
@@ -200,7 +199,7 @@ func set_gravity_enabled(enabled : bool):
 
 
 func _physics_process(_delta: float) -> void:
-	if(accelerometer_tilt and !gravity): update_global_tilt()
+	if(accelerometer_tilt and gravity): update_global_tilt()
 
 
 func set_borderless(toggled_on: bool) -> void:
