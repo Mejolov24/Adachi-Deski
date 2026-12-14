@@ -20,8 +20,8 @@ module_freetype_enabled="yes"       # Needed alongside a text server for text to
 module_godot_physics_2d_enabled="yes"
 module_mp3_enabled="yes"
 
-module_enet_enabled="yes"
-module_websocket_enabled="yes"
+module_mbedtls_enabled="yes"
+
 ## sprites
 module_png_enabled="yes"
 module_svg_enabled="yes"
