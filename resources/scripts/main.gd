@@ -193,10 +193,8 @@ func set_chiken_bouncy(value : bool):
 
 func set_gravity_enabled(enabled : bool):
 	gravity = enabled
-	if(enabled): return
 	var space := get_world_2d().space
-	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY, Vector2.ZERO)
-
+	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY, (float(enabled) * 980.0) )
 
 func _physics_process(_delta: float) -> void:
 	if(accelerometer_tilt and gravity): update_global_tilt()
