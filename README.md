@@ -18,34 +18,47 @@ Adachi rei as a silly desktop companion, she's just happy to be there :)
  - Update checking
  - Settings
    - Configure things like the decay rate of the food or happiness bar.
+ - Cosmetics
+   - Customize your rei with the variety of cosmetics, such as hats, glasses, clothing, etc.
 
  - 1 Easter egg (will add more)
 
 ## Pending (Overall):
- - [ ] Decouple certain functions from main.gd
- - [ ] Fix naming ambiguity/inconsistency of variable names
- - [ ] Add cosmetics
- - [ ] Boot animation
- - [ ] Shaders
- - [ ] Replace Rei's sprites with official ones (thanks retail trash for the suggestion)
- - [ ] Make a drop menu like the one from my other program Cloud Control
  - [ ] Add minigames
-	- [ ] Angry karaage (like angry birds but with karaage)
+	- [ ] Angry utau's (like angry birds but with utau's and food)
  	- [ ] Falling food 
  
 ## Contributing
 [Pull requests](https://github.com/Mejolov24/Adachi-Deski/pulls) are welcome! Any reasonable feature or improvement is appreciated.
 
 ### Rules
- - **Content** No NSFW content
- - **Art Style** must use HEPT32 color pallet for sprites, except realistic sprites like Rei, for her, any is welcome, even full color
  - **AI** While AI usage is accepted for coding help, you cannot:
-	- Use an AI agent to do it for you
+	- Use an AI agent
 	- Use Generative AI for art
+
+## I'm an Artist, how do i contribute?
+
+ - **Art Style** must use HEPT32 color pallet for sprites, except realistic sprites, like Rei's clothing. For her any type of sprite or drawing is welcome!
+
+If you are an artist, and want to contribute by drawing pixel art, or making new cosmetics, you can get the necessary resources from [here](https://github.com/Mejolov24/Adachi-Deski/tree/main/resources)
+
+to add a cosmetic, make a fork, add it, commit and make a merge request. (his method requires git!)
+
+If you dont have git, or dont know how to use it, simply give me the files though a DM on twitter or facebook on a .zip file.
+
+If you commit through github, you will appear in the contributors tab, otherwise you wont appear there.
+Credits also appear on the proyects README and a notice inside the program. (even without using git)
 
 ## Bug report
  - When you find a bug, open an [issue](https://github.com/Mejolov24/Adachi-Deski/issues) describing the steps to recreate, your OS and architecture.
 
+## Contributors
+Mantainer : [Mejolov24 (Null pointer)](https://github.com/Mejolov24)
 
-Made in the godot engine.
-Liscensed under the MIT liscence.
+
+
+Defoko's voice lines : [That elliot fem](https://github.com/thatelliotfem)
+
+
+#### Made in the [Godot](https://godotengine.org/) engine.
+#### Liscensed under the GNU GPLv3.0 liscence.
