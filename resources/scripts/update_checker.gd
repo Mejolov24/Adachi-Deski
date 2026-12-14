@@ -1,17 +1,22 @@
 extends Node
 var httprequester : HTTPRequest
 
-const current_release = "2.0.0-alpha"
+const current_release = "3.0.0-alpha"
 const api = "https://api.github.com/repos/Mejolov24/Adachi-Deski/releases/latest"
 const web = "https://github.com/Mejolov24/Adachi-Deski/releases/latest"
 
 func _ready() -> void:
+	if OS.has_feature("editor"):
+		print("Skipping GitHub update check while running from editor.")
+		push_warning("Skipping GitHub update check while running from editor.")
+		return
+	
 	httprequester = HTTPRequest.new()
 	add_child(httprequester)
 	httprequester.request_completed.connect(_request_completed)
 	httprequester.request(api)
 
-func _request_completed(result, response_code, headers, body):
+func _request_completed(result, _response_code, _headers, body):
 	if result != 0: return
 	var json = JSON.parse_string(body.get_string_from_utf8())
 	if !(json is Dictionary): return

@@ -97,7 +97,7 @@ func eat_process(delta : float):
 	var eat_percentage = clamp(eat_accumulation / eat_threshold, 0.0, 1.0)
 	food_bar.value = eat_percentage
 
-func pat_process(intensity : int, delta : float):
+func pat_process(intensity : float, delta : float):
 	if(intensity > pat_hard_cap): intensity = pat_hard_cap
 	pat_accumulation += (intensity * pat_multiplier) * delta
 	pat_accumulation = max(0.0, pat_accumulation - (pat_decay_rate * delta))
