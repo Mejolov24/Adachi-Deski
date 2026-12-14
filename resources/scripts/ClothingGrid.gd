@@ -44,24 +44,20 @@ func _ready() -> void:
 
 func _load_clothing_from_dir(dir_path: String) -> Array[CosmeticBase]:
 	var result: Array[CosmeticBase] = []
-	var dir := DirAccess.open(dir_path)
-	if dir == null:
-		push_warning("Could not open directory: %s" % dir_path)
+	var entries := ResourceLoader.list_directory(dir_path)
+	if entries.is_empty():
+		push_warning("No entries found in directory: %s" % dir_path)
 		return result
 
-	dir.list_dir_begin()
-	var file_name := dir.get_next()
-	while file_name != "":
-		if not dir.current_is_dir():
-			if file_name.ends_with(".tres") or file_name.ends_with(".res"):
-				var full_path := dir_path.path_join(file_name)
-				var res := ResourceLoader.load(full_path)
-				if res is not CosmeticBase: continue
-				
-				result.append(res)
-				
-		file_name = dir.get_next()
-	dir.list_dir_end()
+	for dir_name in entries:
+		if dir_name.ends_with("/"): continue
+		var clean_name := dir_name.trim_suffix(".remap")
+		if !clean_name.ends_with("tres"): continue
+		var full_path := dir_path.path_join(clean_name)
+		var resource := ResourceLoader.load(full_path)
+		if resource is not CosmeticBase: continue
+		result.append(resource)
+	
 	return result
 
 func generate_cloth_items() -> void:
