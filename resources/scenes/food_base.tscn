@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c41etbabrclxv"]
 
+[ext_resource type="PhysicsMaterial" uid="uid://cfpn7xs7k2nyt" path="res://resources/chiken_physics_material.tres" id="1_dtsc8"]
 [ext_resource type="Script" uid="uid://b7gopjw742qqb" path="res://resources/scripts/karage.gd" id="1_vu84l"]
 [ext_resource type="Texture2D" uid="uid://dvk1q6gno1yb6" path="res://resources/sprites/icon_spritesheet.png" id="2_e12db"]
 [ext_resource type="Texture2D" uid="uid://ds8ib87mwx0pm" path="res://resources/sprites/crumbs.png" id="3_e12db"]
@@ -21,6 +22,7 @@ colors = PackedColorArray(1, 1, 1, 1, 0.17782244, 0.14509732, 0.0344247, 0.12156
 
 [node name="FoodBody2D" type="RigidBody2D" unique_id=1112642816 node_paths=PackedStringArray("area", "sprite", "particles", "collision_1", "collision_2")]
 input_pickable = true
+physics_material_override = ExtResource("1_dtsc8")
 script = ExtResource("1_vu84l")
 area = NodePath("Area2D")
 sprite = NodePath("Sprite")

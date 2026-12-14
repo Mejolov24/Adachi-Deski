@@ -7,25 +7,34 @@ extends Sprite2D
 @export var speed_divisor : float = 312.0
 @export var smoothing_speed : float = 4.0
 @export var explosion_speed_trigger : int = 20
+@export var pat_cursor_texture : Texture
 var smoothed_speed_scale : float = 0.0
 
 var inside_area = false
 var is_mouse_held = false
 
 var patting : bool = false
+var pat_enabled : bool = false
+
+func set_pat_enabled(enabled : bool):
+	pat_enabled = enabled
+	if(enabled):
+		Input.set_custom_mouse_cursor(pat_cursor_texture)
+	else:
+		Input.set_custom_mouse_cursor(null)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				patting = inside_area
-				if(patting):
+				if(patting and pat_enabled):
 					deski.rei.set_eyes("happy")
 					deski.rei.set_mouth("eat")
 					player.play("pat")
 					
 					visible = true
-			elif(patting):
+			elif(patting and pat_enabled):
 				patting = false
 				visible = false
 				deski.rei.set_eyes("normal")
@@ -53,7 +62,7 @@ func calculate_mouse_speed(delta : float):
 	has_last_mouse_pos = true
 
 func _process(delta: float) -> void:
-	if (!patting): return
+	if (!patting or !pat_enabled): return
 	
 	calculate_mouse_speed(delta)
 	var target_speed_scale : float = mouse_speed / speed_divisor

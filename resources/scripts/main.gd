@@ -11,10 +11,10 @@ extends Control
 @export var food_bar : ProgressBar
 @export var explosion_gfx : SPAStreamer
 @export var karage_container : Node
-@export var chiken_bucket : Button
 
 @export_group("Resources")
 @export var chiken_scenes : Array[PackedScene]
+@export var chiken_physics : PhysicsMaterial
 @export var rei_audio : AudioStreamPlayer
 @export var other_audio : AudioStreamPlayer
 
@@ -169,7 +169,6 @@ func setup_pat_area():
 
 func _ready() -> void:
 	setup_pat_area()
-	chiken_bucket.button_down.connect(spawn_chiken)
 
 func update_global_tilt() -> void:
 	var accel := Input.get_accelerometer()
@@ -189,6 +188,9 @@ func _process(delta: float) -> void:
 	
 	pat_process(mouse_speed,delta);
 	eat_process(delta)
+
+func set_chiken_bouncy(value : bool):
+	chiken_physics.bounce = value
 
 func set_gravity_enabled(enabled : bool):
 	gravity = enabled

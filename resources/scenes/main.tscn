@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://depr6r33d7dwx" path="res://resources/audio/rei/eat_1.mp3" id="3_6ktyc"]
 [ext_resource type="PackedScene" uid="uid://dkqfg5l0tn56e" path="res://resources/scenes/kfc.tscn" id="3_x3fnh"]
 [ext_resource type="AudioStream" uid="uid://rgskgtpct7lg" path="res://resources/audio/rei/eat_2.mp3" id="4_4qhyj"]
+[ext_resource type="PhysicsMaterial" uid="uid://cfpn7xs7k2nyt" path="res://resources/chiken_physics_material.tres" id="4_6rkvh"]
 [ext_resource type="AudioStream" uid="uid://bk2dqdpr158wl" path="res://resources/audio/rei/ah.wav" id="5_gx2h2"]
 [ext_resource type="AudioStream" uid="uid://cuwt8qtsqt6v3" path="res://resources/audio/rei/ah_2.wav" id="6_3twjc"]
 [ext_resource type="AudioStream" uid="uid://ca7rp5tc0nbag" path="res://resources/audio/rei/ah_3.wav" id="7_5afd1"]
@@ -34,8 +35,10 @@
 [ext_resource type="Texture2D" uid="uid://4x2unforb3nh" path="res://resources/sprites/chiken_bucket.png" id="27_w4s5m"]
 [ext_resource type="Script" uid="uid://cqy0apvw35voa" path="res://resources/scripts/settings.gd" id="28_6l1uu"]
 [ext_resource type="PackedScene" uid="uid://hltnrxfcydvo" path="res://resources/scenes/fancy_slider.tscn" id="28_p2xr3"]
+[ext_resource type="Texture2D" uid="uid://dg2e5gkejmq7j" path="res://resources/sprites/patpa_cursort.png" id="28_pbk7b"]
 [ext_resource type="AudioStream" uid="uid://dgki7081ay4ha" path="res://resources/audio/explosion.wav" id="29_gx2h2"]
 [ext_resource type="Texture2D" uid="uid://cka4l4twqjnao" path="res://resources/sprites/explosion.png" id="30_ec2yh"]
+[ext_resource type="Script" uid="uid://djjk8g31fdxd3" path="res://resources/scenes/chiken_bucket.gd" id="36_3c6fr"]
 [ext_resource type="Script" uid="uid://cw882gu1ifd2p" path="res://resources/scripts/TweenedContainer.gd" id="36_3twjc"]
 [ext_resource type="Script" uid="uid://gh6kviqaunek" path="res://resources/scripts/menus_gui.gd" id="36_pbk7b"]
 [ext_resource type="Script" uid="uid://db3bc6xk5qio" path="res://resources/scripts/ClothingGrid.gd" id="38_rxxc4"]
@@ -209,9 +212,9 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nn8ea"]
-size = Vector2(263, 138)
+size = Vector2(256, 138)
 
-[node name="Control" type="Control" unique_id=58290285 node_paths=PackedStringArray("main_gui", "menus_gui", "rei", "rei_sprite", "pat_area", "pat_bar", "food_bar", "explosion_gfx", "karage_container", "chiken_bucket", "rei_audio", "other_audio")]
+[node name="Control" type="Control" unique_id=58290285 node_paths=PackedStringArray("main_gui", "menus_gui", "rei", "rei_sprite", "pat_area", "pat_bar", "food_bar", "explosion_gfx", "karage_container", "rei_audio", "other_audio")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -229,8 +232,8 @@ pat_bar = NodePath("Main GUI/pat_bar")
 food_bar = NodePath("Main GUI/food_bar")
 explosion_gfx = NodePath("Rei/ExplosionGFX")
 karage_container = NodePath("karage_container")
-chiken_bucket = NodePath("Chiken_Bucket")
 chiken_scenes = Array[PackedScene]([ExtResource("2_1iwgk"), ExtResource("3_x3fnh")])
+chiken_physics = ExtResource("4_6rkvh")
 rei_audio = NodePath("AudioStreamPlayer")
 other_audio = NodePath("AudioStreamPlayer2")
 eat_sounds = Array[AudioStream]([ExtResource("3_6ktyc"), ExtResource("4_4qhyj")])
@@ -321,6 +324,7 @@ script = ExtResource("27_gx2h2")
 deski = NodePath("../..")
 area = NodePath("../pat_area")
 player = NodePath("../PatAnimation")
+pat_cursor_texture = ExtResource("28_pbk7b")
 
 [node name="PatAnimation" type="AnimationPlayer" parent="Rei" unique_id=1194467841]
 libraries/ = SubResource("AnimationLibrary_gx2h2")
@@ -339,8 +343,6 @@ FPS = 8
 start_frame = 8
 end_frame = 19
 metadata/_custom_type_script = "uid://v5yhtyq8hqgh"
-
-[node name="karage_container" type="Node" parent="." unique_id=1928030337]
 
 [node name="Main GUI" type="Control" parent="." unique_id=796353993]
 layout_mode = 1
@@ -425,7 +427,7 @@ texture = ExtResource("25_t2kn5")
 hframes = 8
 region_rect = Rect2(0, 0, 24, 0)
 
-[node name="Menu container" type="Control" parent="Main GUI" unique_id=2083755650]
+[node name="Dropdown container" type="Control" parent="Main GUI" unique_id=2083755650]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -439,7 +441,7 @@ script = ExtResource("36_3twjc")
 duration = 0.5
 metadata/_custom_type_script = "uid://cw882gu1ifd2p"
 
-[node name="Settings" type="Button" parent="Main GUI/Menu container" unique_id=45606853]
+[node name="Settings" type="Button" parent="Main GUI/Dropdown container" unique_id=45606853]
 show_behind_parent = true
 layout_mode = 0
 offset_top = 48.0
@@ -448,7 +450,7 @@ offset_bottom = 88.0
 mouse_filter = 1
 toggle_mode = true
 
-[node name="icon" type="Sprite2D" parent="Main GUI/Menu container/Settings" unique_id=779414662]
+[node name="icon" type="Sprite2D" parent="Main GUI/Dropdown container/Settings" unique_id=779414662]
 texture_filter = 1
 position = Vector2(19.999998, 20)
 scale = Vector2(1.6666667, 1.6666667)
@@ -456,7 +458,7 @@ texture = ExtResource("25_t2kn5")
 hframes = 8
 frame = 5
 
-[node name="clothing" type="Button" parent="Main GUI/Menu container" unique_id=736762260]
+[node name="clothing" type="Button" parent="Main GUI/Dropdown container" unique_id=736762260]
 layout_mode = 0
 offset_top = 96.0
 offset_right = 40.0
@@ -464,7 +466,7 @@ offset_bottom = 136.0
 mouse_filter = 1
 toggle_mode = true
 
-[node name="icon" type="Sprite2D" parent="Main GUI/Menu container/clothing" unique_id=482814602]
+[node name="icon" type="Sprite2D" parent="Main GUI/Dropdown container/clothing" unique_id=482814602]
 texture_filter = 1
 position = Vector2(18, 20)
 scale = Vector2(1.6666667, 1.6666667)
@@ -472,7 +474,7 @@ texture = ExtResource("25_t2kn5")
 hframes = 8
 frame = 6
 
-[node name="games" type="Button" parent="Main GUI/Menu container" unique_id=1998823980]
+[node name="games" type="Button" parent="Main GUI/Dropdown container" unique_id=1998823980]
 layout_mode = 0
 offset_top = 144.0
 offset_right = 40.0
@@ -480,7 +482,7 @@ offset_bottom = 184.0
 mouse_filter = 1
 toggle_mode = true
 
-[node name="icon" type="Sprite2D" parent="Main GUI/Menu container/games" unique_id=1531418853]
+[node name="icon" type="Sprite2D" parent="Main GUI/Dropdown container/games" unique_id=1531418853]
 texture_filter = 1
 position = Vector2(20, 20)
 scale = Vector2(1.6666667, 1.6666667)
@@ -488,7 +490,23 @@ texture = ExtResource("25_t2kn5")
 hframes = 8
 frame = 7
 
-[node name="Menu" type="Button" parent="Main GUI" unique_id=870449434]
+[node name="patter" type="Button" parent="Main GUI/Dropdown container" unique_id=273611471]
+layout_mode = 0
+offset_top = 192.0
+offset_right = 40.0
+offset_bottom = 232.0
+mouse_filter = 1
+toggle_mode = true
+
+[node name="icon" type="Sprite2D" parent="Main GUI/Dropdown container/patter" unique_id=1484401802]
+texture_filter = 1
+position = Vector2(20, 21)
+scale = Vector2(0.3571428, 0.3571428)
+texture = ExtResource("25_6ktyc")
+hframes = 5
+frame = 3
+
+[node name="DropDownMenu" type="Button" parent="Main GUI" unique_id=870449434]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -503,7 +521,7 @@ toggle_mode = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="icon" type="Sprite2D" parent="Main GUI/Menu" unique_id=56324497]
+[node name="icon" type="Sprite2D" parent="Main GUI/DropDownMenu" unique_id=56324497]
 texture_filter = 1
 position = Vector2(19, 19)
 scale = Vector2(1.6666667, 1.6666667)
@@ -511,7 +529,7 @@ texture = ExtResource("25_t2kn5")
 hframes = 8
 frame = 4
 
-[node name="Chiken_Bucket" type="Button" parent="." unique_id=1221335871]
+[node name="Chiken_Bucket" type="Button" parent="." unique_id=1221335871 node_paths=PackedStringArray("ui_tweener")]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -525,12 +543,14 @@ offset_bottom = -8.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("24_8xdpb")
+script = ExtResource("36_3c6fr")
+ui_tweener = NodePath("Chiken_Bucket_Area/UITweener")
 
 [node name="Chiken_Bucket_Area" type="Area2D" parent="Chiken_Bucket" unique_id=772325435]
 position = Vector2(-136, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chiken_Bucket/Chiken_Bucket_Area" unique_id=965453747]
-position = Vector2(129.5, 67)
+position = Vector2(133, 67)
 shape = SubResource("RectangleShape2D_nn8ea")
 
 [node name="UITweener" type="Node" parent="Chiken_Bucket/Chiken_Bucket_Area" unique_id=1837903359 node_paths=PackedStringArray("target")]
@@ -545,6 +565,8 @@ metadata/_custom_type_script = "uid://br2m6xe1poawt"
 texture_filter = 1
 position = Vector2(64, 64)
 texture = ExtResource("27_w4s5m")
+
+[node name="karage_container" type="CanvasGroup" parent="." unique_id=1795358262]
 
 [node name="Menus GUI" type="Control" parent="." unique_id=780713923 node_paths=PackedStringArray("clothing", "games")]
 layout_mode = 1
@@ -564,9 +586,9 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -248.0
-offset_top = -320.0
+offset_top = -352.0
 offset_right = -56.0
-offset_bottom = -80.0
+offset_bottom = -112.0
 grow_horizontal = 0
 mouse_filter = 1
 theme = ExtResource("24_8xdpb")
@@ -577,7 +599,21 @@ happyness_max = NodePath("max_happiness")
 food_decay = NodePath("hungriness_decay")
 food_max = NodePath("max_hunger")
 chiken_fix = NodePath("Misc_settings/CheckButton")
-flip = NodePath("Misc_settings/flip")
+flip = NodePath("flip")
+
+[node name="flip" type="CheckButton" parent="Menus GUI/Settings_bar" unique_id=1798239587]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6458333
+anchor_top = -1.4444444
+anchor_right = 0.65625
+anchor_bottom = -1.4444444
+offset_top = 490.66666
+offset_right = 62.0
+offset_bottom = 514.6666
+text = "Flip"
+alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="CheckButton2" type="CheckButton" parent="Menus GUI/Settings_bar" unique_id=1469409430]
 layout_mode = 0
@@ -668,7 +704,7 @@ decimal_places = 0
 [node name="UITweener" type="Node" parent="Menus GUI/Settings_bar" unique_id=618709110 node_paths=PackedStringArray("target")]
 script = ExtResource("26_d3onx")
 target = NodePath("..")
-offset_B = Vector2(0, 324)
+offset_B = Vector2(0, 368)
 transition = 4
 metadata/_custom_type_script = "uid://br2m6xe1poawt"
 
@@ -676,32 +712,19 @@ metadata/_custom_type_script = "uid://br2m6xe1poawt"
 layout_mode = 0
 offset_top = 248.0
 offset_right = 192.0
-offset_bottom = 320.0
+offset_bottom = 352.0
 theme = ExtResource("24_8xdpb")
 
 [node name="CheckButton" type="CheckButton" parent="Menus GUI/Settings_bar/Misc_settings" unique_id=580823006]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 40.0
+offset_top = 72.0
 offset_right = 182.0
-offset_bottom = 64.0
+offset_bottom = 96.0
 theme = ExtResource("24_8xdpb")
 button_pressed = true
 text = "Chiken explosion fix"
 alignment = 1
-
-[node name="flip" type="CheckButton" parent="Menus GUI/Settings_bar/Misc_settings" unique_id=1798239587]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.6458333
-anchor_top = -1.4444444
-anchor_right = 0.65625
-anchor_bottom = -1.4444444
-offset_right = 62.0
-offset_bottom = 24.0
-text = "Flip"
-alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="gravity" type="CheckButton" parent="Menus GUI/Settings_bar/Misc_settings" unique_id=1293232844]
 layout_mode = 0
@@ -711,6 +734,14 @@ offset_right = 95.0
 offset_bottom = 32.0
 button_pressed = true
 text = "Gravity"
+
+[node name="bouncy" type="CheckButton" parent="Menus GUI/Settings_bar/Misc_settings" unique_id=810263961]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 40.0
+offset_right = 147.0
+offset_bottom = 64.0
+text = "Bouncy Chiken"
 
 [node name="Clothing" type="TabContainer" parent="Menus GUI" unique_id=19004810]
 visible = false
@@ -813,14 +844,16 @@ max_polyphony = 4
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1319275997]
 max_polyphony = 4
 
-[connection signal="toggled" from="Main GUI/Menu container/Settings" to="Menus GUI/Settings_bar/UITweener" method="set_value"]
-[connection signal="toggled" from="Main GUI/Menu container/clothing" to="Menus GUI" method="set_clothing"]
-[connection signal="toggled" from="Main GUI/Menu container/games" to="Menus GUI" method="set_games"]
-[connection signal="button_up" from="Main GUI/Menu" to="Menus GUI/Settings_bar/UITweener" method="TravelA"]
-[connection signal="toggled" from="Main GUI/Menu" to="Main GUI/Menu container" method="SetState"]
-[connection signal="mouse_entered" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="TravelB"]
-[connection signal="mouse_exited" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="TravelA"]
+[connection signal="toggled" from="Main GUI/Dropdown container/Settings" to="Menus GUI/Settings_bar/UITweener" method="set_value"]
+[connection signal="pressed" from="Main GUI/Dropdown container/clothing" to="Menus GUI" method="set_clothing"]
+[connection signal="pressed" from="Main GUI/Dropdown container/games" to="Menus GUI" method="set_games"]
+[connection signal="toggled" from="Main GUI/Dropdown container/patter" to="Rei/PatHandler" method="set_pat_enabled"]
+[connection signal="button_up" from="Main GUI/DropDownMenu" to="Menus GUI/Settings_bar/UITweener" method="TravelA"]
+[connection signal="toggled" from="Main GUI/DropDownMenu" to="Main GUI/Dropdown container" method="SetState"]
+[connection signal="button_down" from="Chiken_Bucket" to="." method="spawn_chiken"]
+[connection signal="mouse_entered" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket" method="area_entered"]
 [connection signal="toggled" from="Menus GUI/Settings_bar/CheckButton2" to="." method="set_borderless"]
 [connection signal="toggled" from="Menus GUI/Settings_bar/CheckButton3" to="." method="set_always_on_top"]
 [connection signal="toggled" from="Menus GUI/Settings_bar/CheckButton4" to="." method="set_auto_hide_gui"]
 [connection signal="toggled" from="Menus GUI/Settings_bar/Misc_settings/gravity" to="." method="set_gravity_enabled"]
+[connection signal="toggled" from="Menus GUI/Settings_bar/Misc_settings/bouncy" to="." method="set_chiken_bouncy"]

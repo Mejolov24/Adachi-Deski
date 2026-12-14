@@ -26,6 +26,5 @@ func _ready() -> void:
 		
 
 func SetState(expanded : bool):
-	print("value: ", expanded)
 	for tweener : ControlTweener in _tweeners.values():
 		tweener.set_value(expanded)

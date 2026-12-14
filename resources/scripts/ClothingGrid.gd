@@ -10,7 +10,6 @@ var loaded_cosmetics: Array[CosmeticBase] = []
 var cosmetic_selected : bool
 var previous_cosmetic : CosmeticBase = null ## for cosmetic preview
 
-
 func unclick_other_buttons(source : Button):
 	for button : Button in get_children():
 		if(button == source): continue
@@ -19,13 +18,11 @@ func unclick_other_buttons(source : Button):
 func set_cosmetic(cosmetic : CosmeticBase):
 	if(cosmetic == null):
 		remove_cosmetic()
-		print("is NULL")
 		return
 	
 	target_overlay.texture = cosmetic.texture
 	target_overlay.offset = cosmetic.offset
 	target_overlay.scale = cosmetic.scale
-	print("added")
 func remove_cosmetic():
 	target_overlay.texture = null
 
@@ -43,7 +40,6 @@ func remove_or_add(add : bool, preview : bool, cosmetic : CosmeticBase):
 
 func _ready() -> void:
 	loaded_cosmetics = _load_clothing_from_dir(clothing_path)
-	print("Loaded clothing items: ", loaded_cosmetics.size())
 	generate_cloth_items()
 
 func _load_clothing_from_dir(dir_path: String) -> Array[CosmeticBase]:
