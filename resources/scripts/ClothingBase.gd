@@ -1,7 +1,8 @@
-class_name ClothingBase
+class_name CosmeticBase
 extends Resource
 
-@export_enum("Hat","Outfit") var Type = "Outfit"
+@export_enum("Head","Body","Pants") var Type = "Body"
 @export var name : String = ""
 @export var texture : Texture
 @export var offset : Vector2
+@export var scale : Vector2 = Vector2(1,1)

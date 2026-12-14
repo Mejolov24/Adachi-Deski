@@ -32,6 +32,18 @@ window/stretch/aspect="expand"
 window/per_pixel_transparency/allowed=true
 window/handheld/orientation=6
 
+[file_customization]
+
+folder_colors={
+"res://resources/173/": "red",
+"res://resources/Clothing/": "blue",
+"res://resources/audio/": "green",
+"res://resources/queen/": "orange",
+"res://resources/scenes/": "teal",
+"res://resources/scripts/": "blue",
+"res://resources/sprites/": "blue"
+}
+
 [global_group]
 
 food=""

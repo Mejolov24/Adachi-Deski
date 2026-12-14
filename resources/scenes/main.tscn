@@ -37,7 +37,8 @@
 [ext_resource type="AudioStream" uid="uid://dgki7081ay4ha" path="res://resources/audio/explosion.wav" id="29_gx2h2"]
 [ext_resource type="Texture2D" uid="uid://cka4l4twqjnao" path="res://resources/sprites/explosion.png" id="30_ec2yh"]
 [ext_resource type="Script" uid="uid://cw882gu1ifd2p" path="res://resources/scripts/TweenedContainer.gd" id="36_3twjc"]
-[ext_resource type="Script" uid="uid://db3bc6xk5qio" path="res://resources/scenes/ClothingGrid.gd" id="38_rxxc4"]
+[ext_resource type="Script" uid="uid://gh6kviqaunek" path="res://resources/scripts/menus_gui.gd" id="36_pbk7b"]
+[ext_resource type="Script" uid="uid://db3bc6xk5qio" path="res://resources/scripts/ClothingGrid.gd" id="38_rxxc4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8a7rb"]
 animations = [{
@@ -297,6 +298,14 @@ scale = Vector2(0.22, 0.22)
 skew = 0.48694694
 texture = ExtResource("23_xemqt")
 
+[node name="CosmeticOverlay" type="Sprite2D" parent="Rei/Body/Head" unique_id=1412673281]
+
+[node name="CosmeticOverlay" type="Sprite2D" parent="Rei/Body" unique_id=1524469722]
+position = Vector2(0, -100)
+
+[node name="CosmeticOverlay_2" type="Sprite2D" parent="Rei/Body" unique_id=2044226426]
+position = Vector2(0, -100)
+
 [node name="pat_area" type="Area2D" parent="Rei" unique_id=521267161 groups=["food"]]
 position = Vector2(-8, -496)
 
@@ -469,6 +478,7 @@ offset_top = 144.0
 offset_right = 40.0
 offset_bottom = 184.0
 mouse_filter = 1
+toggle_mode = true
 
 [node name="icon" type="Sprite2D" parent="Main GUI/Menu container/games" unique_id=1531418853]
 texture_filter = 1
@@ -536,7 +546,7 @@ texture_filter = 1
 position = Vector2(64, 64)
 texture = ExtResource("27_w4s5m")
 
-[node name="Menus GUI" type="Control" parent="." unique_id=780713923]
+[node name="Menus GUI" type="Control" parent="." unique_id=780713923 node_paths=PackedStringArray("clothing", "games")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -544,6 +554,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("36_pbk7b")
+clothing = NodePath("Clothing")
+games = NodePath("games")
 
 [node name="Settings_bar" type="Panel" parent="Menus GUI" unique_id=1966772484 node_paths=PackedStringArray("root", "happyness_decay", "happyness_max", "food_decay", "food_max", "chiken_fix", "flip")]
 layout_mode = 1
@@ -709,11 +722,90 @@ grow_horizontal = 0
 current_tab = 0
 metadata/_edit_use_anchors_ = true
 
-[node name="Hats" type="GridContainer" parent="Menus GUI/Clothing" unique_id=209139408]
+[node name="Head" type="GridContainer" parent="Menus GUI/Clothing" unique_id=505427198 node_paths=PackedStringArray("target_overlay")]
 layout_mode = 2
 script = ExtResource("38_rxxc4")
-clothing_path = "res://resources/Clothing/Hats"
+target_overlay = NodePath("../../../Rei/Body/Head/CosmeticOverlay")
+clothing_path = "res://resources/Clothing/Head"
+metadata/_custom_type_script = "uid://db3bc6xk5qio"
 metadata/_tab_index = 0
+
+[node name="Body" type="GridContainer" parent="Menus GUI/Clothing" unique_id=1412283698 node_paths=PackedStringArray("target_overlay")]
+visible = false
+layout_mode = 2
+script = ExtResource("38_rxxc4")
+target_overlay = NodePath("../../../Rei/Body/CosmeticOverlay")
+clothing_path = "res://resources/Clothing/Body"
+metadata/_custom_type_script = "uid://db3bc6xk5qio"
+metadata/_tab_index = 1
+
+[node name="Label" type="Label" parent="Menus GUI/Clothing/Body" unique_id=1467474115]
+layout_mode = 2
+text = "What else do you expect,
+i'm a solo developer :p
+
+However, you can
+contribute to the proyect,
+either as a developer
+or as an artist!
+
+use the official adachi rei
+png like this one as
+a reference for making
+cosmetics!
+
+More information in the
+github page
+(where you downloaded it)"
+
+[node name="Pants" type="GridContainer" parent="Menus GUI/Clothing" unique_id=1867632048 node_paths=PackedStringArray("target_overlay")]
+visible = false
+layout_mode = 2
+script = ExtResource("38_rxxc4")
+target_overlay = NodePath("../../../Rei/Body/CosmeticOverlay_2")
+clothing_path = "res://resources/Clothing/Pants"
+metadata/_custom_type_script = "uid://db3bc6xk5qio"
+metadata/_tab_index = 2
+
+[node name="Label" type="Label" parent="Menus GUI/Clothing/Pants" unique_id=256582130]
+layout_mode = 2
+text = "
+
+
+
+
+
+
+Nothing to see here...
+
+
+
+wireplay yes hello goodbye"
+
+[node name="games" type="Panel" parent="Menus GUI" unique_id=1671438702]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03125
+anchor_top = 0.013888889
+anchor_right = 0.84375
+anchor_bottom = 0.9861111
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Menus GUI/games" unique_id=248266504]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -52.5
+offset_top = -11.5
+offset_right = 52.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Coming soon!"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=896156024]
 max_polyphony = 4
@@ -722,7 +814,8 @@ max_polyphony = 4
 max_polyphony = 4
 
 [connection signal="toggled" from="Main GUI/Menu container/Settings" to="Menus GUI/Settings_bar/UITweener" method="set_value"]
-[connection signal="toggled" from="Main GUI/Menu container/clothing" to="Menus GUI/Clothing" method="set_visible"]
+[connection signal="toggled" from="Main GUI/Menu container/clothing" to="Menus GUI" method="set_clothing"]
+[connection signal="toggled" from="Main GUI/Menu container/games" to="Menus GUI" method="set_games"]
 [connection signal="button_up" from="Main GUI/Menu" to="Menus GUI/Settings_bar/UITweener" method="TravelA"]
 [connection signal="toggled" from="Main GUI/Menu" to="Main GUI/Menu container" method="SetState"]
 [connection signal="mouse_entered" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket/Chiken_Bucket_Area/UITweener" method="TravelB"]
