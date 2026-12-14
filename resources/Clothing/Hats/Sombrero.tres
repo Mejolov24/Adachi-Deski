@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticBase" format=3 uid="uid://dqwsa2wnvi7r4"]
+
+[ext_resource type="Script" uid="uid://d3emvewefslqn" path="res://resources/scripts/ClothingBase.gd" id="1_5v3bq"]
+[ext_resource type="Texture2D" uid="uid://t4nfpdaac3gd" path="res://resources/Clothing/Hats/sombrero.webp" id="2_5v3bq"]
+
+[resource]
+script = ExtResource("1_5v3bq")
+Type = "Hats"
+name = "Sombrero"
+texture = ExtResource("2_5v3bq")
+offset = Vector2(16, -208)
+rotation = -8.0
+metadata/_custom_type_script = "uid://d3emvewefslqn"

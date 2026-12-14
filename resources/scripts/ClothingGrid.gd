@@ -23,6 +23,7 @@ func set_cosmetic(cosmetic : CosmeticBase):
 	target_overlay.texture = cosmetic.texture
 	target_overlay.offset = cosmetic.offset
 	target_overlay.scale = cosmetic.scale
+	target_overlay.rotation_degrees = cosmetic.rotation
 func remove_cosmetic():
 	target_overlay.texture = null
 

@@ -1,15 +1,14 @@
 [gd_resource type="Resource" script_class="CosmeticBase" format=3 uid="uid://bt6vwelvytes6"]
 
 [ext_resource type="Script" uid="uid://d3emvewefslqn" path="res://resources/scripts/ClothingBase.gd" id="1_ieh0o"]
-
-[sub_resource type="Gradient" id="Gradient_ieh0o"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_02x3i"]
-gradient = SubResource("Gradient_ieh0o")
+[ext_resource type="Texture2D" uid="uid://dlcw2j4oa8h1q" path="res://resources/Clothing/Hats/JollyHat.png" id="2_gxt2j"]
 
 [resource]
 script = ExtResource("1_ieh0o")
-Type = "Head"
+Type = "Hats"
 name = "Jolly hat"
-texture = SubResource("GradientTexture2D_02x3i")
+texture = ExtResource("2_gxt2j")
+offset = Vector2(14, -144)
+scale = Vector2(1.125, 1)
+rotation = -8.0
 metadata/_custom_type_script = "uid://d3emvewefslqn"

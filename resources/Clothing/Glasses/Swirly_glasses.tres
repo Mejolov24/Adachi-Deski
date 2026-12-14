@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CosmeticBase" format=3 uid="uid://7sqnq2n80u50"]
+
+[ext_resource type="Script" uid="uid://d3emvewefslqn" path="res://resources/scripts/ClothingBase.gd" id="1_mh36d"]
+[ext_resource type="Texture2D" uid="uid://c1plt3frrvku8" path="res://resources/Clothing/Glasses/Swirly.png" id="2_j1g4j"]
+
+[resource]
+script = ExtResource("1_mh36d")
+name = "Swirly glasses"
+texture = ExtResource("2_j1g4j")
+offset = Vector2(-4, 12)
+rotation = 8.0
+metadata/_custom_type_script = "uid://d3emvewefslqn"

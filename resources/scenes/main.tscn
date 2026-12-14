@@ -38,7 +38,7 @@
 [ext_resource type="Texture2D" uid="uid://dg2e5gkejmq7j" path="res://resources/sprites/patpa_cursort.png" id="28_pbk7b"]
 [ext_resource type="AudioStream" uid="uid://dgki7081ay4ha" path="res://resources/audio/explosion.wav" id="29_gx2h2"]
 [ext_resource type="Texture2D" uid="uid://cka4l4twqjnao" path="res://resources/sprites/explosion.png" id="30_ec2yh"]
-[ext_resource type="Script" uid="uid://djjk8g31fdxd3" path="res://resources/scenes/chiken_bucket.gd" id="36_3c6fr"]
+[ext_resource type="Script" uid="uid://djjk8g31fdxd3" path="res://resources/scripts/chiken_bucket.gd" id="36_3c6fr"]
 [ext_resource type="Script" uid="uid://cw882gu1ifd2p" path="res://resources/scripts/TweenedContainer.gd" id="36_3twjc"]
 [ext_resource type="Script" uid="uid://gh6kviqaunek" path="res://resources/scripts/menus_gui.gd" id="36_pbk7b"]
 [ext_resource type="Script" uid="uid://db3bc6xk5qio" path="res://resources/scripts/ClothingGrid.gd" id="38_rxxc4"]
@@ -302,6 +302,8 @@ skew = 0.48694694
 texture = ExtResource("23_xemqt")
 
 [node name="CosmeticOverlay" type="Sprite2D" parent="Rei/Body/Head" unique_id=1412673281]
+
+[node name="CosmeticOverlay_2" type="Sprite2D" parent="Rei/Body/Head" unique_id=506250426]
 
 [node name="CosmeticOverlay" type="Sprite2D" parent="Rei/Body" unique_id=1524469722]
 position = Vector2(0, -100)
@@ -749,16 +751,26 @@ anchors_preset = -1
 anchor_right = 0.8125
 anchor_bottom = 0.9722222
 grow_horizontal = 0
+tab_alignment = 1
 current_tab = 0
 metadata/_edit_use_anchors_ = true
 
-[node name="Head" type="GridContainer" parent="Menus GUI/Clothing" unique_id=505427198 node_paths=PackedStringArray("target_overlay")]
+[node name="Hats" type="GridContainer" parent="Menus GUI/Clothing" unique_id=505427198 node_paths=PackedStringArray("target_overlay")]
 layout_mode = 2
 script = ExtResource("38_rxxc4")
 target_overlay = NodePath("../../../Rei/Body/Head/CosmeticOverlay")
-clothing_path = "res://resources/Clothing/Head"
+clothing_path = "res://resources/Clothing/Hats"
 metadata/_custom_type_script = "uid://db3bc6xk5qio"
 metadata/_tab_index = 0
+
+[node name="Glasses" type="GridContainer" parent="Menus GUI/Clothing" unique_id=2096628916 node_paths=PackedStringArray("target_overlay")]
+visible = false
+layout_mode = 2
+script = ExtResource("38_rxxc4")
+target_overlay = NodePath("../../../Rei/Body/Head/CosmeticOverlay_2")
+clothing_path = "res://resources/Clothing/Glasses"
+metadata/_custom_type_script = "uid://db3bc6xk5qio"
+metadata/_tab_index = 1
 
 [node name="Body" type="GridContainer" parent="Menus GUI/Clothing" unique_id=1412283698 node_paths=PackedStringArray("target_overlay")]
 visible = false
@@ -767,7 +779,7 @@ script = ExtResource("38_rxxc4")
 target_overlay = NodePath("../../../Rei/Body/CosmeticOverlay")
 clothing_path = "res://resources/Clothing/Body"
 metadata/_custom_type_script = "uid://db3bc6xk5qio"
-metadata/_tab_index = 1
+metadata/_tab_index = 2
 
 [node name="Label" type="Label" parent="Menus GUI/Clothing/Body" unique_id=1467474115]
 layout_mode = 2
@@ -795,7 +807,7 @@ script = ExtResource("38_rxxc4")
 target_overlay = NodePath("../../../Rei/Body/CosmeticOverlay_2")
 clothing_path = "res://resources/Clothing/Pants"
 metadata/_custom_type_script = "uid://db3bc6xk5qio"
-metadata/_tab_index = 2
+metadata/_tab_index = 3
 
 [node name="Label" type="Label" parent="Menus GUI/Clothing/Pants" unique_id=256582130]
 layout_mode = 2
