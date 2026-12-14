@@ -10,3 +10,8 @@ func set_clothing():
 func set_games():
 	games.visible = !games.visible
 	clothing.visible = false
+
+
+func hide_all():
+	clothing.visible = false
+	games.visible = false

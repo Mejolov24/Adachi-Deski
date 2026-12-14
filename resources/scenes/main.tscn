@@ -860,6 +860,7 @@ max_polyphony = 4
 [connection signal="pressed" from="Main GUI/Dropdown container/clothing" to="Menus GUI" method="set_clothing"]
 [connection signal="pressed" from="Main GUI/Dropdown container/games" to="Menus GUI" method="set_games"]
 [connection signal="toggled" from="Main GUI/Dropdown container/patter" to="Rei/PatHandler" method="set_pat_enabled"]
+[connection signal="button_up" from="Main GUI/DropDownMenu" to="Menus GUI" method="hide_all"]
 [connection signal="button_up" from="Main GUI/DropDownMenu" to="Menus GUI/Settings_bar/UITweener" method="TravelA"]
 [connection signal="toggled" from="Main GUI/DropDownMenu" to="Main GUI/Dropdown container" method="SetState"]
 [connection signal="button_down" from="Chiken_Bucket" to="." method="spawn_chiken"]
