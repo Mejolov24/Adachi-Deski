@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://gjahoy2gu7u4"]
+
+[ext_resource type="VideoStream" uid="uid://cxft03b3enr02" path="res://resources/173/output_64x64_nn.ogv" id="1_jnken"]
+[ext_resource type="Script" uid="uid://8r3fm4ld53f6" path="res://resources/173/dump.gd" id="2_s1db1"]
+[ext_resource type="Theme" uid="uid://bjxy148vot7yt" path="res://resources/theme.tres" id="3_txqhs"]
+[ext_resource type="Texture2D" uid="uid://dvk1q6gno1yb6" path="res://resources/sprites/icon_spritesheet.png" id="4_si51l"]
+[ext_resource type="Script" uid="uid://cw882gu1ifd2p" path="res://resources/scripts/TweenedContainer.gd" id="5_7cpqe"]
+[ext_resource type="Texture2D" uid="uid://bhu6eg0s37d8p" path="res://resources/sprites/patpat.png" id="6_jwf63"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crl6q"]
+bg_color = Color(1, 0.30980393, 0, 1)
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28235295, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w3an3"]
+bg_color = Color(1, 0, 0, 1)
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28235295, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" unique_id=125504264]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_jnken")
+expand = true
+script = ExtResource("2_s1db1")
+
+[node name="Main GUI" type="Control" parent="." unique_id=866644601]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="food_bar" type="ProgressBar" parent="Main GUI" unique_id=1203605942]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -304.0
+offset_right = 72.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme = ExtResource("3_txqhs")
+theme_override_colors/font_color = Color(0.9490196, 0.9490196, 0.9490196, 0)
+theme_override_styles/fill = SubResource("StyleBoxFlat_crl6q")
+max_value = 1.0
+step = 0.0
+value = 0.55
+fill_mode = 3
+
+[node name="food" type="Panel" parent="Main GUI/food_bar" unique_id=2040492901]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -328.0
+offset_right = 24.0
+offset_bottom = -304.0
+mouse_filter = 2
+theme = ExtResource("3_txqhs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Main GUI/food_bar/food" unique_id=1746594275]
+texture_filter = 1
+position = Vector2(12, 12)
+texture = ExtResource("4_si51l")
+hframes = 8
+frame = 1
+region_rect = Rect2(0, 0, 24, 0)
+
+[node name="pat_bar" type="ProgressBar" parent="Main GUI" unique_id=1880692955]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -304.0
+offset_right = 40.0
+offset_bottom = -8.0
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("3_txqhs")
+theme_override_colors/font_color = Color(0.9490196, 0.9490196, 0.9490196, 0)
+theme_override_styles/fill = SubResource("StyleBoxFlat_w3an3")
+max_value = 1.0
+step = 0.0
+value = 0.685
+fill_mode = 3
+
+[node name="hearth" type="Panel" parent="Main GUI/pat_bar" unique_id=878189687]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -328.0
+offset_right = 24.0
+offset_bottom = -304.0
+mouse_filter = 2
+theme = ExtResource("3_txqhs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Main GUI/pat_bar/hearth" unique_id=1169434102]
+texture_filter = 1
+position = Vector2(11, 11)
+texture = ExtResource("4_si51l")
+hframes = 8
+region_rect = Rect2(0, 0, 24, 0)
+
+[node name="Dropdown container" type="Control" parent="Main GUI" unique_id=203412765]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+mouse_filter = 1
+theme = ExtResource("3_txqhs")
+script = ExtResource("5_7cpqe")
+duration = 0.5
+metadata/_custom_type_script = "uid://cw882gu1ifd2p"
+
+[node name="Settings" type="Button" parent="Main GUI/Dropdown container" unique_id=263524133]
+show_behind_parent = true
+layout_mode = 0
+offset_top = 48.0
+offset_right = 40.0
+offset_bottom = 88.0
+mouse_filter = 1
+toggle_mode = true
+
+[node name="icon" type="Sprite2D" parent="Main GUI/Dropdown container/Settings" unique_id=971873521]
+texture_filter = 1
+position = Vector2(19.999998, 20)
+scale = Vector2(1.6666667, 1.6666667)
+texture = ExtResource("4_si51l")
+hframes = 8
+frame = 5
+
+[node name="clothing" type="Button" parent="Main GUI/Dropdown container" unique_id=860629040]
+layout_mode = 0
+offset_top = 96.0
+offset_right = 40.0
+offset_bottom = 136.0
+mouse_filter = 1
+toggle_mode = true
+
+[node name="icon" type="Sprite2D" parent="Main GUI/Dropdown container/clothing" unique_id=1128679474]
+texture_filter = 1
+position = Vector2(18, 20)
+scale = Vector2(1.6666667, 1.6666667)
+texture = ExtResource("4_si51l")
+hframes = 8
+frame = 6
+
+[node name="games" type="Button" parent="Main GUI/Dropdown container" unique_id=1882806875]
+layout_mode = 0
+offset_top = 144.0
+offset_right = 40.0
+offset_bottom = 184.0
+mouse_filter = 1
+toggle_mode = true
+
+[node name="icon" type="Sprite2D" parent="Main GUI/Dropdown container/games" unique_id=664983257]
+texture_filter = 1
+position = Vector2(20, 20)
+scale = Vector2(1.6666667, 1.6666667)
+texture = ExtResource("4_si51l")
+hframes = 8
+frame = 7
+
+[node name="patter" type="Button" parent="Main GUI/Dropdown container" unique_id=1190337876]
+layout_mode = 0
+offset_top = 192.0
+offset_right = 40.0
+offset_bottom = 232.0
+mouse_filter = 1
+toggle_mode = true
+
+[node name="icon" type="Sprite2D" parent="Main GUI/Dropdown container/patter" unique_id=477422661]
+texture_filter = 1
+position = Vector2(20, 21)
+scale = Vector2(0.3571428, 0.3571428)
+texture = ExtResource("6_jwf63")
+hframes = 5
+frame = 3
+
+[node name="DropDownMenu" type="Button" parent="Main GUI" unique_id=1399649469]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+mouse_filter = 1
+mouse_behavior_recursive = 2
+theme = ExtResource("3_txqhs")
+toggle_mode = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="icon" type="Sprite2D" parent="Main GUI/DropDownMenu" unique_id=1717977520]
+texture_filter = 1
+position = Vector2(19, 19)
+scale = Vector2(1.6666667, 1.6666667)
+texture = ExtResource("4_si51l")
+hframes = 8
+frame = 4
+
+[connection signal="finished" from="." to="." method="_on_finished"]
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="toggled" from="Main GUI/DropDownMenu" to="Main GUI/Dropdown container" method="SetState"]

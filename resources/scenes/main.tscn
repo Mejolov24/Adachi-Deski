@@ -42,6 +42,7 @@
 [ext_resource type="Script" uid="uid://cw882gu1ifd2p" path="res://resources/scripts/TweenedContainer.gd" id="36_3twjc"]
 [ext_resource type="Script" uid="uid://gh6kviqaunek" path="res://resources/scripts/menus_gui.gd" id="36_pbk7b"]
 [ext_resource type="Script" uid="uid://db3bc6xk5qio" path="res://resources/scripts/ClothingGrid.gd" id="38_rxxc4"]
+[ext_resource type="Script" uid="uid://c8lkqq5714r3e" path="res://resources/173/easter_egg_handler.gd" id="43_t0xxm"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8a7rb"]
 animations = [{
@@ -855,6 +856,9 @@ max_polyphony = 4
 
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1319275997]
 max_polyphony = 4
+
+[node name="EasterEggHandler" type="Node" parent="." unique_id=477299024]
+script = ExtResource("43_t0xxm")
 
 [connection signal="toggled" from="Main GUI/Dropdown container/Settings" to="Menus GUI/Settings_bar/UITweener" method="set_value"]
 [connection signal="pressed" from="Main GUI/Dropdown container/clothing" to="Menus GUI" method="set_clothing"]
