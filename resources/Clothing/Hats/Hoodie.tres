@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CosmeticBase" format=3 uid="uid://cj07qnmky25g2"]
+
+[ext_resource type="Script" uid="uid://d3emvewefslqn" path="res://resources/scripts/ClothingBase.gd" id="1_pyb1c"]
+[ext_resource type="Texture2D" uid="uid://dp2uqp4tjl2jn" path="res://resources/Clothing/Hats/Hoodie.png" id="2_pyb1c"]
+
+[resource]
+script = ExtResource("1_pyb1c")
+Type = "Hats"
+name = "Hoodie"
+texture = ExtResource("2_pyb1c")
+offset = Vector2(6, -32)
+scale = Vector2(1.8, 1.8)
+metadata/_custom_type_script = "uid://d3emvewefslqn"
