@@ -8,6 +8,6 @@ script = ExtResource("1_pyb1c")
 Type = "Hats"
 name = "Hoodie"
 texture = ExtResource("2_pyb1c")
-offset = Vector2(6, -32)
+offset = Vector2(5, -14)
 scale = Vector2(1.8, 1.8)
 metadata/_custom_type_script = "uid://d3emvewefslqn"

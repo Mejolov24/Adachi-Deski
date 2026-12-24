@@ -53,12 +53,16 @@ Credits also appear on the proyects README and a notice inside the program. (eve
  - When you find a bug, open an [issue](https://github.com/Mejolov24/Adachi-Deski/issues) describing the steps to recreate, your OS and architecture.
 
 ## Contributors
-Mantainer : [Mejolov24 (Null pointer)](https://github.com/Mejolov24)
+### Mantainers
+[Mejolov24 (Null pointer)](https://github.com/Mejolov24)
+- It's just me dude 😭
 
+### Sprites
+#### Cosmetics
+[Eaglelock](https://x.com/Eaglock269) (Rei's hoodie hat)
 
-
+### Audio
 Defoko's voice lines : [That elliot fem](https://github.com/thatelliotfem)
-
 
 #### Made in the [Godot](https://godotengine.org/) engine.
 #### Liscensed under the GNU GPLv3.0 liscence.
