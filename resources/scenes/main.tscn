@@ -38,12 +38,14 @@
 [ext_resource type="Texture2D" uid="uid://dg2e5gkejmq7j" path="res://resources/sprites/patpa_cursort.png" id="28_pbk7b"]
 [ext_resource type="AudioStream" uid="uid://dgki7081ay4ha" path="res://resources/audio/explosion.wav" id="29_gx2h2"]
 [ext_resource type="Texture2D" uid="uid://cka4l4twqjnao" path="res://resources/sprites/explosion.png" id="30_ec2yh"]
+[ext_resource type="Texture2D" uid="uid://bwaiq7r2rq5rr" path="res://resources/sprites/food_spritesheet.png" id="34_xh0li"]
 [ext_resource type="Script" uid="uid://djjk8g31fdxd3" path="res://resources/scripts/chiken_bucket.gd" id="36_3c6fr"]
 [ext_resource type="Script" uid="uid://cw882gu1ifd2p" path="res://resources/scripts/TweenedContainer.gd" id="36_3twjc"]
 [ext_resource type="Script" uid="uid://gh6kviqaunek" path="res://resources/scripts/menus_gui.gd" id="36_pbk7b"]
 [ext_resource type="Script" uid="uid://db3bc6xk5qio" path="res://resources/scripts/ClothingGrid.gd" id="38_rxxc4"]
 [ext_resource type="Script" uid="uid://c8lkqq5714r3e" path="res://resources/scripts/FileEathandler.gd" id="43_t0xxm"]
 [ext_resource type="PackedScene" uid="uid://gjahoy2gu7u4" path="res://resources/173/dump.tscn" id="44_na0sl"]
+[ext_resource type="PackedScene" uid="uid://bsyp3sd6bt3n" path="res://resources/scenes/birthday.tscn" id="45_0i50n"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8a7rb"]
 animations = [{
@@ -389,9 +391,8 @@ theme = ExtResource("24_8xdpb")
 [node name="Sprite2D" type="Sprite2D" parent="Main GUI/food_bar/food" unique_id=1038948142]
 texture_filter = 1
 position = Vector2(12, 12)
-texture = ExtResource("25_t2kn5")
-hframes = 8
-frame = 1
+texture = ExtResource("34_xh0li")
+hframes = 4
 region_rect = Rect2(0, 0, 24, 0)
 
 [node name="pat_bar" type="ProgressBar" parent="Main GUI" unique_id=1355460743]
@@ -428,7 +429,7 @@ theme = ExtResource("24_8xdpb")
 texture_filter = 1
 position = Vector2(11, 11)
 texture = ExtResource("25_t2kn5")
-hframes = 8
+hframes = 5
 region_rect = Rect2(0, 0, 24, 0)
 
 [node name="Dropdown container" type="Control" parent="Main GUI" unique_id=2083755650]
@@ -459,8 +460,8 @@ texture_filter = 1
 position = Vector2(19.999998, 20)
 scale = Vector2(1.6666667, 1.6666667)
 texture = ExtResource("25_t2kn5")
-hframes = 8
-frame = 5
+hframes = 5
+frame = 2
 
 [node name="clothing" type="Button" parent="Main GUI/Dropdown container" unique_id=736762260]
 layout_mode = 0
@@ -475,8 +476,8 @@ texture_filter = 1
 position = Vector2(18, 20)
 scale = Vector2(1.6666667, 1.6666667)
 texture = ExtResource("25_t2kn5")
-hframes = 8
-frame = 6
+hframes = 5
+frame = 3
 
 [node name="games" type="Button" parent="Main GUI/Dropdown container" unique_id=1998823980]
 layout_mode = 0
@@ -491,8 +492,8 @@ texture_filter = 1
 position = Vector2(20, 20)
 scale = Vector2(1.6666667, 1.6666667)
 texture = ExtResource("25_t2kn5")
-hframes = 8
-frame = 7
+hframes = 5
+frame = 4
 
 [node name="patter" type="Button" parent="Main GUI/Dropdown container" unique_id=273611471]
 layout_mode = 0
@@ -530,8 +531,8 @@ texture_filter = 1
 position = Vector2(19, 19)
 scale = Vector2(1.6666667, 1.6666667)
 texture = ExtResource("25_t2kn5")
-hframes = 8
-frame = 4
+hframes = 5
+frame = 1
 
 [node name="Chiken_Bucket" type="Button" parent="." unique_id=1221335871 node_paths=PackedStringArray("ui_tweener")]
 layout_mode = 1
@@ -862,6 +863,9 @@ max_polyphony = 4
 script = ExtResource("43_t0xxm")
 deski = NodePath("..")
 dump_scene = ExtResource("44_na0sl")
+
+[node name="Node2D" parent="." unique_id=1185884776 instance=ExtResource("45_0i50n")]
+position = Vector2(127, 368)
 
 [connection signal="toggled" from="Main GUI/Dropdown container/Settings" to="Menus GUI/Settings_bar/UITweener" method="set_value"]
 [connection signal="pressed" from="Main GUI/Dropdown container/clothing" to="Menus GUI" method="set_clothing"]

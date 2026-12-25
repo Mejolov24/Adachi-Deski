@@ -23,6 +23,7 @@ colors = PackedColorArray(1, 1, 1, 1, 0.17782244, 0.14509732, 0.0344247, 0.12156
 [node name="FoodBody2D" type="RigidBody2D" unique_id=1112642816 node_paths=PackedStringArray("area", "sprite", "particles", "collision_1", "collision_2")]
 input_pickable = true
 physics_material_override = ExtResource("1_dtsc8")
+can_sleep = false
 script = ExtResource("1_vu84l")
 area = NodePath("Area2D")
 sprite = NodePath("Sprite")
