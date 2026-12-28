@@ -15,13 +15,10 @@ extends Control
 @export var pat_handler : PatHandler
 
 @export_group("Resources")
-@export var tomato_cursor : Texture
 @export var chiken_scenes : Array[PackedScene]
 @export var chiken_physics : PhysicsMaterial
 @export var rei_audio : AudioStreamPlayer
 @export var other_audio : AudioStreamPlayer
-@export var tomato_scene : PackedScene
-
 
 @export_group("Parameters")
 @export var accelerometer_tilt : bool = false
@@ -91,10 +88,6 @@ func _input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				is_mouse_held = true
-				if(tomato_on):
-					var tomato : SPAStreamer = tomato_scene.instantiate()
-					tomato.trigger.connect(_tomato_hitted)
-					add_child(tomato)
 			else:
 				is_mouse_held = false
 				if(food_inside):
@@ -197,6 +190,7 @@ func _process(delta: float) -> void:
 	pat_process(mouse_speed,delta);
 	eat_process(delta)
 
+
 func set_chiken_bouncy(value : bool):
 	chiken_physics.bounce = value
 
@@ -234,20 +228,3 @@ func set_auto_hide_gui(value : bool):
 	else:
 		get_window().mouse_exited.disconnect(set_hide_gui)
 		get_window().mouse_entered.disconnect(set_hide_gui)
-
-var tomato_on : bool = false
-
-func _tomato_hitted():
-	animation_player.play("tomato")
-	animation_player.speed_scale = 1.0
-	rei_audio.stream = rei_sounds[randi_range(0,3)]
-	rei_audio.play()
-	pat_accumulation -= 10
-
-func _on_tomato_toggled(toggled_on: bool) -> void:
-	tomato_on = toggled_on
-	if(toggled_on):
-		pat_handler.pat_enabled = false
-		Input.set_custom_mouse_cursor(tomato_cursor)
-	else:
-		Input.set_custom_mouse_cursor(null)
