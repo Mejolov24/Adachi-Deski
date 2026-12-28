@@ -11,12 +11,14 @@ extends Control
 @export var food_bar : ProgressBar
 @export var explosion_gfx : SPAStreamer
 @export var karage_container : Node
+@export var animation_player : AnimationPlayer
 
 @export_group("Resources")
 @export var chiken_scenes : Array[PackedScene]
 @export var chiken_physics : PhysicsMaterial
 @export var rei_audio : AudioStreamPlayer
 @export var other_audio : AudioStreamPlayer
+@export var tomato_scene : PackedScene
 
 
 @export_group("Parameters")
@@ -87,6 +89,10 @@ func _input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				is_mouse_held = true
+				if(tomato_on):
+					var tomato : SPAStreamer = tomato_scene.instantiate()
+					tomato.trigger.connect(_tomato_hitted)
+					add_child(tomato)
 			else:
 				is_mouse_held = false
 				if(food_inside):
@@ -141,7 +147,7 @@ func chiken_secret():
 	audio_player.stream = load("res://resources/audio/rei/theres_so_much_chiken.wav")
 	add_child(audio_player)
 	if(!explosion_gfx.finished.is_connected(chiken_clear_lambda)):explosion_gfx.finished.connect(chiken_clear_lambda,CONNECT_ONE_SHOT)
-	if(!audio_player.finished.is_connected(explosion_gfx.explode)): audio_player.finished.connect(explosion_gfx.explode)
+	if(!audio_player.finished.is_connected(explosion_gfx.play)): audio_player.finished.connect(explosion_gfx.play)
 	audio_player.play()
 
 func spawn_chiken():
@@ -226,3 +232,14 @@ func set_auto_hide_gui(value : bool):
 	else:
 		get_window().mouse_exited.disconnect(set_hide_gui)
 		get_window().mouse_entered.disconnect(set_hide_gui)
+
+var tomato_on : bool = false
+
+func _tomato_hitted():
+	animation_player.play("tomato")
+	animation_player.speed_scale = 1.0
+	rei_audio.stream = rei_sounds[randi_range(0,3)]
+	rei_audio.play()
+
+func _on_tomato_toggled(toggled_on: bool) -> void:
+	tomato_on = toggled_on

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cuc1swe4n3vj3"]
+
+[ext_resource type="Texture2D" uid="uid://by2ut8856e8o6" path="res://resources/sprites/tomato_thow.webp" id="1_byh01"]
+[ext_resource type="Script" uid="uid://tc12bieacjgi" path="res://resources/scripts/tomato_throw.gd" id="2_j4e7u"]
+[ext_resource type="AudioStream" uid="uid://dapdmgccxqfgu" path="res://resources/audio/tomato_throw.mp3" id="3_j4e7u"]
+
+[node name="SPAStreamer" type="Sprite2D" unique_id=126055614]
+texture = ExtResource("1_byh01")
+offset = Vector2(0, -24)
+hframes = 10
+vframes = 10
+script = ExtResource("2_j4e7u")
+stream = ExtResource("3_j4e7u")
+FPS = 24
+end_frame = 90
+auto_start = true
+hide_on_stop = false
+trigger_frame = 88
+metadata/_custom_type_script = "uid://c3jn53ifesscv"

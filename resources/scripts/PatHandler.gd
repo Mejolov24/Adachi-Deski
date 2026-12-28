@@ -41,6 +41,7 @@ func _input(event: InputEvent) -> void:
 				deski.rei.set_mouth("normal")
 				player.stop()
 				player.play("RESET")
+				player.speed_scale = 1.0
 
 func _ready() -> void:
 	area.mouse_entered.connect(func(): inside_area = true)
@@ -72,4 +73,4 @@ func _process(delta: float) -> void:
 	if(smoothed_speed_scale > 2) :deski.rei.set_eyes("happy")
 	else:deski.rei.set_eyes("happy_2")
 	deski.pat_accumulation += ((target_speed_scale/2)+1 * delta)
-	if(smoothed_speed_scale >= explosion_speed_trigger): deski.explosion_gfx.explode()
+	if(smoothed_speed_scale >= explosion_speed_trigger): deski.explosion_gfx.play()

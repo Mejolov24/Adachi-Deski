@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://rgskgtpct7lg" path="res://resources/audio/rei/eat_2.mp3" id="4_4qhyj"]
 [ext_resource type="PhysicsMaterial" uid="uid://cfpn7xs7k2nyt" path="res://resources/chiken_physics_material.tres" id="4_6rkvh"]
 [ext_resource type="AudioStream" uid="uid://bk2dqdpr158wl" path="res://resources/audio/rei/ah.wav" id="5_gx2h2"]
+[ext_resource type="PackedScene" uid="uid://cuc1swe4n3vj3" path="res://resources/scenes/tomato_throw.tscn" id="5_xh0li"]
 [ext_resource type="AudioStream" uid="uid://cuwt8qtsqt6v3" path="res://resources/audio/rei/ah_2.wav" id="6_3twjc"]
 [ext_resource type="AudioStream" uid="uid://ca7rp5tc0nbag" path="res://resources/audio/rei/ah_3.wav" id="7_5afd1"]
 [ext_resource type="AudioStream" uid="uid://d1e8tnrhcnydi" path="res://resources/audio/rei/mah.wav" id="8_rxxc4"]
@@ -18,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://dnsbib8xn6lgp" path="res://resources/queen/headless rei.png" id="13_t0xxm"]
 [ext_resource type="Texture2D" uid="uid://b0yd10cqwo5mr" path="res://resources/queen/head(1).png" id="14_na0sl"]
 [ext_resource type="Texture2D" uid="uid://00a5ucguixom" path="res://resources/queen/eyes/closed.png" id="15_0i50n"]
-[ext_resource type="Script" uid="uid://c3jn53ifesscv" path="res://resources/scripts/explosion_gfx.gd" id="15_4qhyj"]
+[ext_resource type="Script" uid="uid://c3jn53ifesscv" path="res://resources/scripts/sprite_player_audio_streamer.gd" id="15_4qhyj"]
 [ext_resource type="Texture2D" uid="uid://bf51ybheidk4j" path="res://resources/queen/eyes/closed2.png" id="16_xh0li"]
 [ext_resource type="Texture2D" uid="uid://dliqvk48omex4" path="res://resources/queen/eyes/happy.png" id="17_iu6pl"]
 [ext_resource type="Texture2D" uid="uid://bvmiv2qsdnuto" path="res://resources/queen/eyes/happy2.png" id="18_kliqg"]
@@ -45,7 +46,6 @@
 [ext_resource type="Script" uid="uid://db3bc6xk5qio" path="res://resources/scripts/ClothingGrid.gd" id="38_rxxc4"]
 [ext_resource type="Script" uid="uid://c8lkqq5714r3e" path="res://resources/scripts/FileEathandler.gd" id="43_t0xxm"]
 [ext_resource type="PackedScene" uid="uid://gjahoy2gu7u4" path="res://resources/173/dump.tscn" id="44_na0sl"]
-[ext_resource type="PackedScene" uid="uid://bsyp3sd6bt3n" path="res://resources/scenes/birthday.tscn" id="45_0i50n"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8a7rb"]
 animations = [{
@@ -189,10 +189,27 @@ tracks/1/keys = {
 "values": [Vector2(0.32, 0.32), Vector2(0.32, 0.31), Vector2(0.32, 0.32)]
 }
 
+[sub_resource type="Animation" id="Animation_xh0li"]
+resource_name = "tomato"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03333334, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.32, 0.32), Vector2(0.5, 0.31), Vector2(0.32, 0.32)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gx2h2"]
 _data = {
 &"RESET": SubResource("Animation_6ktyc"),
-&"pat": SubResource("Animation_4qhyj")
+&"pat": SubResource("Animation_4qhyj"),
+&"tomato": SubResource("Animation_xh0li")
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
@@ -218,7 +235,7 @@ corner_radius_bottom_left = 8
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nn8ea"]
 size = Vector2(256, 138)
 
-[node name="Control" type="Control" unique_id=58290285 node_paths=PackedStringArray("main_gui", "menus_gui", "rei", "rei_sprite", "pat_area", "pat_bar", "food_bar", "explosion_gfx", "karage_container", "rei_audio", "other_audio")]
+[node name="Control" type="Control" unique_id=58290285 node_paths=PackedStringArray("main_gui", "menus_gui", "rei", "rei_sprite", "pat_area", "pat_bar", "food_bar", "explosion_gfx", "karage_container", "animation_player", "rei_audio", "other_audio")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -236,10 +253,12 @@ pat_bar = NodePath("Main GUI/pat_bar")
 food_bar = NodePath("Main GUI/food_bar")
 explosion_gfx = NodePath("Rei/ExplosionGFX")
 karage_container = NodePath("karage_container")
+animation_player = NodePath("Rei/AnimationHandler")
 chiken_scenes = Array[PackedScene]([ExtResource("2_1iwgk"), ExtResource("3_x3fnh")])
 chiken_physics = ExtResource("4_6rkvh")
 rei_audio = NodePath("AudioStreamPlayer")
 other_audio = NodePath("AudioStreamPlayer2")
+tomato_scene = ExtResource("5_xh0li")
 eat_sounds = Array[AudioStream]([ExtResource("3_6ktyc"), ExtResource("4_4qhyj")])
 rei_sounds = Array[AudioStream]([ExtResource("5_gx2h2"), ExtResource("6_3twjc"), ExtResource("7_5afd1"), ExtResource("8_rxxc4"), ExtResource("9_bw543")])
 eat_sounds_2 = Array[AudioStream]([ExtResource("10_pbk7b"), ExtResource("11_6rkvh")])
@@ -329,10 +348,10 @@ hframes = 5
 script = ExtResource("27_gx2h2")
 deski = NodePath("../..")
 area = NodePath("../pat_area")
-player = NodePath("../PatAnimation")
+player = NodePath("../AnimationHandler")
 pat_cursor_texture = ExtResource("28_pbk7b")
 
-[node name="PatAnimation" type="AnimationPlayer" parent="Rei" unique_id=1194467841]
+[node name="AnimationHandler" type="AnimationPlayer" parent="Rei" unique_id=1194467841]
 libraries/ = SubResource("AnimationLibrary_gx2h2")
 
 [node name="ExplosionGFX" type="Sprite2D" parent="Rei" unique_id=1461657486]
@@ -392,7 +411,7 @@ theme = ExtResource("24_8xdpb")
 texture_filter = 1
 position = Vector2(12, 12)
 texture = ExtResource("34_xh0li")
-hframes = 4
+hframes = 7
 region_rect = Rect2(0, 0, 24, 0)
 
 [node name="pat_bar" type="ProgressBar" parent="Main GUI" unique_id=1355460743]
@@ -510,6 +529,22 @@ scale = Vector2(0.3571428, 0.3571428)
 texture = ExtResource("25_6ktyc")
 hframes = 5
 frame = 3
+
+[node name="tomato" type="Button" parent="Main GUI/Dropdown container" unique_id=1972744150]
+layout_mode = 0
+offset_top = 240.0
+offset_right = 40.0
+offset_bottom = 280.0
+mouse_filter = 1
+toggle_mode = true
+
+[node name="icon" type="Sprite2D" parent="Main GUI/Dropdown container/tomato" unique_id=2115752073]
+texture_filter = 1
+position = Vector2(20, 21)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("34_xh0li")
+region_enabled = true
+region_rect = Rect2(144, 0, 24, 24)
 
 [node name="DropDownMenu" type="Button" parent="Main GUI" unique_id=870449434]
 layout_mode = 1
@@ -864,13 +899,11 @@ script = ExtResource("43_t0xxm")
 deski = NodePath("..")
 dump_scene = ExtResource("44_na0sl")
 
-[node name="Birthday" parent="." unique_id=1185884776 instance=ExtResource("45_0i50n")]
-position = Vector2(127, 368)
-
 [connection signal="toggled" from="Main GUI/Dropdown container/Settings" to="Menus GUI/Settings_bar/UITweener" method="set_value"]
 [connection signal="pressed" from="Main GUI/Dropdown container/clothing" to="Menus GUI" method="set_clothing"]
 [connection signal="pressed" from="Main GUI/Dropdown container/games" to="Menus GUI" method="set_games"]
 [connection signal="toggled" from="Main GUI/Dropdown container/patter" to="Rei/PatHandler" method="set_pat_enabled"]
+[connection signal="toggled" from="Main GUI/Dropdown container/tomato" to="." method="_on_tomato_toggled"]
 [connection signal="button_up" from="Main GUI/DropDownMenu" to="Menus GUI" method="hide_all"]
 [connection signal="button_up" from="Main GUI/DropDownMenu" to="Menus GUI/Settings_bar/UITweener" method="TravelA"]
 [connection signal="toggled" from="Main GUI/DropDownMenu" to="Main GUI/Dropdown container" method="SetState"]
