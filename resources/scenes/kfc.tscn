@@ -10,9 +10,8 @@ height = 40.0
 
 [node name="Sprite" parent="." index="0" unique_id=625696520]
 hframes = 1
-frame = 0
 region_enabled = true
-region_rect = Rect2(48, 0, 48, 24)
+region_rect = Rect2(24, 0, 48, 24)
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=1463820905]
 rotation = 1.5707964

@@ -2,7 +2,7 @@
 
 [ext_resource type="PhysicsMaterial" uid="uid://cfpn7xs7k2nyt" path="res://resources/chiken_physics_material.tres" id="1_dtsc8"]
 [ext_resource type="Script" uid="uid://b7gopjw742qqb" path="res://resources/scripts/karage.gd" id="1_vu84l"]
-[ext_resource type="Texture2D" uid="uid://dvk1q6gno1yb6" path="res://resources/sprites/icon_spritesheet.png" id="2_e12db"]
+[ext_resource type="Texture2D" uid="uid://bwaiq7r2rq5rr" path="res://resources/sprites/food_spritesheet.png" id="3_dtsc8"]
 [ext_resource type="Texture2D" uid="uid://ds8ib87mwx0pm" path="res://resources/sprites/crumbs.png" id="3_e12db"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nn8ea"]
@@ -33,9 +33,8 @@ collision_2 = NodePath("Area2D/CollisionShape2D")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=625696520]
 texture_filter = 1
-texture = ExtResource("2_e12db")
-hframes = 8
-frame = 1
+texture = ExtResource("3_dtsc8")
+hframes = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1463820905]
 shape = SubResource("CircleShape2D_nn8ea")

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ifffosuy2vrn"]
+
+[ext_resource type="PackedScene" uid="uid://c41etbabrclxv" path="res://resources/scenes/food_base.tscn" id="1_07ceo"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7k8ic"]
+radius = 5.0
+height = 28.423157
+
+[node name="FoodBody2D" unique_id=1112642816 instance=ExtResource("1_07ceo")]
+
+[node name="Sprite" parent="." index="0" unique_id=625696520]
+frame = 5
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1463820905]
+rotation = 0.6981317
+shape = SubResource("CapsuleShape2D_7k8ic")
+
+[node name="Crumb_particles" parent="." index="3" unique_id=1013689550]
+visible = false

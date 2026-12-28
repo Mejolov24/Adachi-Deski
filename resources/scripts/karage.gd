@@ -8,7 +8,10 @@ extends RigidBody2D
 @export var collision_1 : CollisionShape2D ## for random scaling
 @export var collision_2 : CollisionShape2D
 
+
+@export_category("Variables")
 @export var delete_time : float = 30
+
 @export_category("Physics")
 @export var follow_force: float = 1024.0
 @export var max_speed: float = 512.0
@@ -37,7 +40,7 @@ func set_size(size : float):
 func _ready() -> void:
 	area.mouse_entered.connect(func(): hovering = true)
 	area.mouse_exited.connect(func(): hovering = false)
-	set_size(randf_range(1.2,1.8))
+	
 	
 	delete_timer =  Timer.new()
 	delete_timer.wait_time = delete_time
@@ -51,11 +54,13 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
-				holding = hovering
-				particles.emitting = hovering
+				holding = (hovering and !Globals.grab_lock)
+				if(holding): Globals.grab_lock = true
+				if(particles): particles.emitting = hovering
 			else:
+				if(holding): Globals.grab_lock = false
 				holding = false
-				particles.emitting = false
+				if(particles): particles.emitting = false
 
 func _physics_process(_delta: float) -> void:
 	if(!holding) : return

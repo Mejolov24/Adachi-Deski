@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://buvvdgebdeprj" path="res://resources/scenes/birthday.gd" id="1_60fej"]
 [ext_resource type="Texture2D" uid="uid://cay0c3usw8e3m" path="res://resources/sprites/food_plate.png" id="2_2opec"]
 [ext_resource type="Texture2D" uid="uid://c8a66fo7wpty3" path="res://resources/sprites/candle.png" id="2_bg68q"]
+[ext_resource type="PackedScene" uid="uid://dosuo4d5qen37" path="res://resources/scenes/cake.tscn" id="5_araxx"]
+[ext_resource type="PackedScene" uid="uid://ifffosuy2vrn" path="res://resources/scenes/ceramic_capacitor.tscn" id="6_bq54r"]
+[ext_resource type="PackedScene" uid="uid://bsi7l1h0chchf" path="res://resources/scenes/macaron.tscn" id="7_mkybf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l083t"]
 size = Vector2(224, 16)
@@ -77,6 +80,48 @@ position = Vector2(0, 12)
 position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_l083t")
 
+[node name="FoodBody2D5" parent="." unique_id=1138262585 instance=ExtResource("5_araxx")]
+position = Vector2(72, -16)
+
+[node name="Sprite" parent="FoodBody2D5" index="0" unique_id=625696520]
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" parent="FoodBody2D5" index="1" unique_id=1463820905]
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" parent="FoodBody2D5/Area2D" parent_id_path=PackedInt32Array(1138262585, 332168332) index="0" unique_id=1533644914]
+scale = Vector2(1.2, 1.2)
+
+[node name="FoodBody2D6" parent="." unique_id=1608730812 instance=ExtResource("6_bq54r")]
+position = Vector2(-4, -40)
+
+[node name="FoodBody2D7" parent="." unique_id=2028209833 instance=ExtResource("6_bq54r")]
+position = Vector2(-4, -62)
+
+[node name="FoodBody2D8" parent="." unique_id=1149606249 instance=ExtResource("6_bq54r")]
+position = Vector2(-4, -80)
+
+[node name="FoodBody2D11" parent="." unique_id=724680842 instance=ExtResource("7_mkybf")]
+position = Vector2(24, -8)
+
+[node name="Sprite" parent="FoodBody2D11" index="0" unique_id=625696520]
+scale = Vector2(1.5, 1.5)
+
+[node name="CollisionShape2D" parent="FoodBody2D11" index="1" unique_id=1463820905]
+scale = Vector2(1.5, 1.5)
+
+[node name="FoodBody2D12" parent="." unique_id=496157371 instance=ExtResource("7_mkybf")]
+position = Vector2(24, -28)
+
+[node name="Sprite" parent="FoodBody2D12" index="0" unique_id=625696520]
+scale = Vector2(1.5, 1.5)
+
+[node name="CollisionShape2D" parent="FoodBody2D12" index="1" unique_id=1463820905]
+scale = Vector2(1.5, 1.5)
+
 [editable path="FoodBody2D"]
 [editable path="FoodBody2D2"]
 [editable path="FoodBody2D3"]
+[editable path="FoodBody2D5"]
+[editable path="FoodBody2D11"]
+[editable path="FoodBody2D12"]

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dosuo4d5qen37"]
+
+[ext_resource type="PackedScene" uid="uid://c41etbabrclxv" path="res://resources/scenes/food_base.tscn" id="1_tmur2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7k8ic"]
+size = Vector2(24, 22)
+
+[node name="FoodBody2D" unique_id=1112642816 instance=ExtResource("1_tmur2")]
+
+[node name="Sprite" parent="." index="0" unique_id=625696520]
+frame = 3
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1463820905]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_7k8ic")
+
+[node name="Crumb_particles" parent="." index="3" unique_id=1013689550]
+visible = false
