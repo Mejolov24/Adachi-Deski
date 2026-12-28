@@ -272,7 +272,6 @@ pat_handler = NodePath("Rei/PatHandler")
 chiken_physics = ExtResource("4_6rkvh")
 rei_audio = NodePath("AudioStreamPlayer")
 other_audio = NodePath("AudioStreamPlayer2")
-accelerometer_tilt = true
 eat_sounds = Array[AudioStream]([ExtResource("3_6ktyc"), ExtResource("4_4qhyj")])
 rei_sounds = Array[AudioStream]([ExtResource("5_gx2h2"), ExtResource("6_3twjc"), ExtResource("7_5afd1"), ExtResource("8_rxxc4"), ExtResource("9_bw543")])
 eat_sounds_2 = Array[AudioStream]([ExtResource("10_pbk7b"), ExtResource("11_6rkvh")])
