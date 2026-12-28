@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dvk1q6gno1yb6" path="res://resources/sprites/icon_spritesheet.png" id="4_si51l"]
 [ext_resource type="Script" uid="uid://cw882gu1ifd2p" path="res://resources/scripts/TweenedContainer.gd" id="5_7cpqe"]
 [ext_resource type="Texture2D" uid="uid://bhu6eg0s37d8p" path="res://resources/sprites/patpat.png" id="6_jwf63"]
+[ext_resource type="AudioStream" uid="uid://b77t4uvnen0hk" path="res://resources/173/modeset.mp3" id="7_si51l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crl6q"]
 bg_color = Color(1, 0.30980393, 0, 1)
@@ -221,6 +222,11 @@ scale = Vector2(1.6666667, 1.6666667)
 texture = ExtResource("4_si51l")
 hframes = 8
 frame = 4
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2134683685]
+stream = ExtResource("7_si51l")
+volume_db = 6.0
+autoplay = true
 
 [connection signal="finished" from="." to="." method="_on_finished"]
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
