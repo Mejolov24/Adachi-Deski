@@ -19,7 +19,9 @@ module_text_server_fb_enabled="yes" # Fallback text server; less features but wo
 module_freetype_enabled="yes"       # Needed alongside a text server for text to render correctly
 module_godot_physics_2d_enabled="yes"
 module_mp3_enabled="yes"
-
+module_ogg_enabled="yes"
+module_vorbis_enabled="yes"
+module_theora_enabled="yes" ## for .ogv player
 module_mbedtls_enabled="yes"
 
 ## sprites
