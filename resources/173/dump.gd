@@ -80,7 +80,3 @@ func _on_finished() -> void:
 	file.close()
 	
 	get_tree().quit()
-
-
-func _on_gui_input(event: InputEvent) -> void:
-	pass # Replace with function body.

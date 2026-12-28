@@ -44,8 +44,13 @@
 [ext_resource type="Script" uid="uid://cw882gu1ifd2p" path="res://resources/scripts/TweenedContainer.gd" id="36_3twjc"]
 [ext_resource type="Script" uid="uid://gh6kviqaunek" path="res://resources/scripts/menus_gui.gd" id="36_pbk7b"]
 [ext_resource type="Script" uid="uid://db3bc6xk5qio" path="res://resources/scripts/ClothingGrid.gd" id="38_rxxc4"]
+[ext_resource type="Script" uid="uid://b2k527lkb8s4r" path="res://resources/scripts/food_spawner.gd" id="40_xemqt"]
+[ext_resource type="PackedScene" uid="uid://dosuo4d5qen37" path="res://resources/scenes/cake.tscn" id="41_8xdpb"]
+[ext_resource type="PackedScene" uid="uid://bsi7l1h0chchf" path="res://resources/scenes/macaron.tscn" id="42_d3onx"]
 [ext_resource type="Script" uid="uid://c8lkqq5714r3e" path="res://resources/scripts/FileEathandler.gd" id="43_t0xxm"]
+[ext_resource type="PackedScene" uid="uid://ifffosuy2vrn" path="res://resources/scenes/ceramic_capacitor.tscn" id="43_w4s5m"]
 [ext_resource type="PackedScene" uid="uid://gjahoy2gu7u4" path="res://resources/173/dump.tscn" id="44_na0sl"]
+[ext_resource type="PackedScene" uid="uid://cfvpryyiy3dds" path="res://resources/scenes/tomato.tscn" id="44_w4s5m"]
 [ext_resource type="Script" uid="uid://cb3qi78irdkmb" path="res://resources/scripts/TimedEventHandler.gd" id="47_iu6pl"]
 [ext_resource type="PackedScene" uid="uid://bsyp3sd6bt3n" path="res://resources/scenes/birthday.tscn" id="48_kliqg"]
 [ext_resource type="Resource" uid="uid://d3e3y3dcvv3xb" path="res://resources/Clothing/Hats/Party.tres" id="49_8m7qu"]
@@ -239,7 +244,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nn8ea"]
-size = Vector2(256, 138)
+size = Vector2(256, 224)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_icbt4"]
 load_path = "res://.godot/imported/tomato_cursor.png-c621ca266c42566e42a79c5e61679276.ctex"
@@ -264,7 +269,6 @@ explosion_gfx = NodePath("Rei/ExplosionGFX")
 karage_container = NodePath("karage_container")
 animation_player = NodePath("Rei/AnimationHandler")
 pat_handler = NodePath("Rei/PatHandler")
-chiken_scenes = Array[PackedScene]([ExtResource("2_1iwgk"), ExtResource("3_x3fnh")])
 chiken_physics = ExtResource("4_6rkvh")
 rei_audio = NodePath("AudioStreamPlayer")
 other_audio = NodePath("AudioStreamPlayer2")
@@ -563,7 +567,7 @@ start_frame = 8
 end_frame = 19
 metadata/_custom_type_script = "uid://v5yhtyq8hqgh"
 
-[node name="Chiken_Bucket" type="Button" parent="." unique_id=1221335871 node_paths=PackedStringArray("ui_tweener")]
+[node name="Chiken_Bucket" type="Button" parent="." unique_id=1221335871 node_paths=PackedStringArray("deski")]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -577,14 +581,18 @@ offset_bottom = -8.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("24_8xdpb")
-script = ExtResource("36_3c6fr")
-ui_tweener = NodePath("Chiken_Bucket_Area/UITweener")
+script = ExtResource("40_xemqt")
+deski = NodePath("..")
+food_scenes = Array[PackedScene]([ExtResource("2_1iwgk"), ExtResource("3_x3fnh")])
+min_size = 1.2
 
-[node name="Chiken_Bucket_Area" type="Area2D" parent="Chiken_Bucket" unique_id=772325435]
+[node name="Chiken_Bucket_Area" type="Area2D" parent="Chiken_Bucket" unique_id=772325435 node_paths=PackedStringArray("ui_tweener")]
 position = Vector2(-136, 0)
+script = ExtResource("36_3c6fr")
+ui_tweener = NodePath("UITweener")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chiken_Bucket/Chiken_Bucket_Area" unique_id=965453747]
-position = Vector2(133, 67)
+position = Vector2(133, 24)
 shape = SubResource("RectangleShape2D_nn8ea")
 
 [node name="UITweener" type="Node" parent="Chiken_Bucket/Chiken_Bucket_Area" unique_id=1837903359 node_paths=PackedStringArray("target")]
@@ -599,6 +607,81 @@ metadata/_custom_type_script = "uid://br2m6xe1poawt"
 texture_filter = 1
 position = Vector2(64, 64)
 texture = ExtResource("27_w4s5m")
+
+[node name="cake" type="Button" parent="Chiken_Bucket" unique_id=969603315 node_paths=PackedStringArray("deski")]
+layout_mode = 0
+offset_top = -48.0
+offset_right = 40.0
+offset_bottom = -8.0
+script = ExtResource("40_xemqt")
+deski = NodePath("../..")
+food_scenes = Array[PackedScene]([ExtResource("41_8xdpb")])
+min_size = 1.6
+metadata/_custom_type_script = "uid://b2k527lkb8s4r"
+
+[node name="Sprite2D" type="Sprite2D" parent="Chiken_Bucket/cake" unique_id=334009370]
+position = Vector2(20.000004, 19.999994)
+scale = Vector2(1.666667, 1.6666663)
+texture = ExtResource("34_xh0li")
+hframes = 7
+frame = 3
+
+[node name="macaron" type="Button" parent="Chiken_Bucket" unique_id=116128250 node_paths=PackedStringArray("deski")]
+layout_mode = 0
+offset_left = 43.0
+offset_top = -48.0
+offset_right = 83.0
+offset_bottom = -8.0
+script = ExtResource("40_xemqt")
+deski = NodePath("../..")
+food_scenes = Array[PackedScene]([ExtResource("42_d3onx")])
+metadata/_custom_type_script = "uid://b2k527lkb8s4r"
+
+[node name="Sprite2D" type="Sprite2D" parent="Chiken_Bucket/macaron" unique_id=2134585656]
+position = Vector2(20.000004, 19.999994)
+scale = Vector2(1.666667, 1.6666663)
+texture = ExtResource("34_xh0li")
+hframes = 7
+frame = 4
+
+[node name="capacitor" type="Button" parent="Chiken_Bucket" unique_id=1249840887 node_paths=PackedStringArray("deski")]
+layout_mode = 0
+offset_left = 85.0
+offset_top = -48.0
+offset_right = 125.0
+offset_bottom = -8.0
+script = ExtResource("40_xemqt")
+deski = NodePath("../..")
+food_scenes = Array[PackedScene]([ExtResource("43_w4s5m")])
+max_size = 1.1
+metadata/_custom_type_script = "uid://b2k527lkb8s4r"
+
+[node name="Sprite2D" type="Sprite2D" parent="Chiken_Bucket/capacitor" unique_id=2074358279]
+position = Vector2(20.000004, 19.999994)
+scale = Vector2(1.666667, 1.6666663)
+texture = ExtResource("34_xh0li")
+hframes = 7
+frame = 5
+
+[node name="tomato" type="Button" parent="Chiken_Bucket" unique_id=673488461 node_paths=PackedStringArray("deski")]
+layout_mode = 0
+offset_left = 42.0
+offset_top = -91.0
+offset_right = 82.0
+offset_bottom = -51.0
+script = ExtResource("40_xemqt")
+deski = NodePath("../..")
+food_scenes = Array[PackedScene]([ExtResource("44_w4s5m")])
+min_size = 1.5
+max_size = 1.6
+metadata/_custom_type_script = "uid://b2k527lkb8s4r"
+
+[node name="Sprite2D" type="Sprite2D" parent="Chiken_Bucket/tomato" unique_id=1476097237]
+position = Vector2(20.000004, 19.999994)
+scale = Vector2(1.666667, 1.6666663)
+texture = ExtResource("34_xh0li")
+hframes = 7
+frame = 6
 
 [node name="karage_container" type="CanvasGroup" parent="." unique_id=1795358262]
 
@@ -775,7 +858,7 @@ offset_left = 8.0
 offset_top = 40.0
 offset_right = 147.0
 offset_bottom = 64.0
-text = "Bouncy Chiken"
+text = "Bouncy Food"
 
 [node name="Clothing" type="TabContainer" parent="Menus GUI" unique_id=19004810]
 visible = false
@@ -925,8 +1008,6 @@ pat_cursor_texture = ExtResource("28_pbk7b")
 [connection signal="button_up" from="Main GUI/DropDownMenu" to="Menus GUI" method="hide_all"]
 [connection signal="button_up" from="Main GUI/DropDownMenu" to="Menus GUI/Settings_bar/UITweener" method="TravelA"]
 [connection signal="toggled" from="Main GUI/DropDownMenu" to="Main GUI/Dropdown container" method="SetState"]
-[connection signal="button_down" from="Chiken_Bucket" to="." method="spawn_chiken"]
-[connection signal="mouse_entered" from="Chiken_Bucket/Chiken_Bucket_Area" to="Chiken_Bucket" method="area_entered"]
 [connection signal="toggled" from="Menus GUI/Settings_bar/CheckButton2" to="." method="set_borderless"]
 [connection signal="toggled" from="Menus GUI/Settings_bar/CheckButton3" to="." method="set_always_on_top"]
 [connection signal="toggled" from="Menus GUI/Settings_bar/CheckButton4" to="." method="set_auto_hide_gui"]

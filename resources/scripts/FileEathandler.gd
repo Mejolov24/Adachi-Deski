@@ -23,7 +23,3 @@ func on_files_dropped(files : PackedStringArray):
 func _ready() -> void:
 	window = get_window()
 	window.files_dropped.connect(on_files_dropped)
-
-
-func _process(delta: float) -> void:
-	pass

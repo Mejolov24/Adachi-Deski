@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cfvpryyiy3dds"]
+
+[ext_resource type="PhysicsMaterial" uid="uid://cfpn7xs7k2nyt" path="res://resources/chiken_physics_material.tres" id="1_2a56u"]
+[ext_resource type="Script" uid="uid://b7gopjw742qqb" path="res://resources/scripts/FoodBase2D.gd" id="2_wma1v"]
+[ext_resource type="Texture2D" uid="uid://bwaiq7r2rq5rr" path="res://resources/sprites/food_spritesheet.png" id="3_yxnqq"]
+[ext_resource type="Texture2D" uid="uid://ds8ib87mwx0pm" path="res://resources/sprites/crumbs.png" id="4_8j7gc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nn8ea"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l083t"]
+radius = 24.0
+
+[sub_resource type="Curve" id="Curve_vu84l"]
+_limits = [0.0, 1.0, 0.0, 1.2752295]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1.2752295, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_e12db"]
+offsets = PackedFloat32Array(0.421875, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.17782244, 0.14509732, 0.0344247, 0.12156863)
+
+[node name="FoodBody2D" type="RigidBody2D" unique_id=1112642816 node_paths=PackedStringArray("area", "sprite", "particles", "collision_1", "collision_2")]
+input_pickable = true
+physics_material_override = ExtResource("1_2a56u")
+can_sleep = false
+script = ExtResource("2_wma1v")
+area = NodePath("Area2D")
+sprite = NodePath("Sprite")
+particles = NodePath("Crumb_particles")
+collision_1 = NodePath("CollisionShape2D")
+collision_2 = NodePath("Area2D/CollisionShape2D")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=625696520]
+texture_filter = 1
+texture = ExtResource("3_yxnqq")
+hframes = 7
+frame = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1463820905]
+shape = SubResource("CircleShape2D_nn8ea")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=332168332 groups=["food"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1533644914]
+shape = SubResource("CircleShape2D_l083t")
+
+[node name="Crumb_particles" type="CPUParticles2D" parent="." unique_id=1013689550]
+visible = false
+texture = ExtResource("4_8j7gc")
+lifetime = 1.2
+emission_shape = 1
+emission_sphere_radius = 14.24
+gravity = Vector2(0, 80)
+angular_velocity_min = -40.0
+angular_velocity_max = 50.0
+angle_min = -40.0
+angle_max = 40.0
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_vu84l")
+color_ramp = SubResource("Gradient_e12db")

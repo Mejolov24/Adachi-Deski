@@ -15,7 +15,6 @@ extends Control
 @export var pat_handler : PatHandler
 
 @export_group("Resources")
-@export var chiken_scenes : Array[PackedScene]
 @export var chiken_physics : PhysicsMaterial
 @export var rei_audio : AudioStreamPlayer
 @export var other_audio : AudioStreamPlayer
@@ -144,23 +143,6 @@ func chiken_secret():
 	if(!explosion_gfx.finished.is_connected(chiken_clear_lambda)):explosion_gfx.finished.connect(chiken_clear_lambda,CONNECT_ONE_SHOT)
 	if(!audio_player.finished.is_connected(explosion_gfx.play)): audio_player.finished.connect(explosion_gfx.play)
 	audio_player.play()
-
-func spawn_chiken():
-	# check if we have an overlaping chiken to avoid accidental click
-	var spawn_pos = get_global_mouse_position()
-	if(!disable_chiken_fix):
-		for child in karage_container.get_children():
-			if child.global_position.distance_to(spawn_pos) < 30: return
-	
-	var chiken = chiken_scenes.pick_random().instantiate()
-	chiken.position = spawn_pos
-	chiken.hovering = true
-	chiken.holding = true
-	chiken.disable_chiken_fix = disable_chiken_fix
-	chiken.set_size(randf_range(1.2,1.8))
-	karage_container.add_child(chiken)
-	chiken_secret()
-
 ## -- setups -- ##
 
 func setup_pat_area():
