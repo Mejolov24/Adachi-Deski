@@ -864,7 +864,7 @@ script = ExtResource("43_t0xxm")
 deski = NodePath("..")
 dump_scene = ExtResource("44_na0sl")
 
-[node name="Node2D" parent="." unique_id=1185884776 instance=ExtResource("45_0i50n")]
+[node name="Birthday" parent="." unique_id=1185884776 instance=ExtResource("45_0i50n")]
 position = Vector2(127, 368)
 
 [connection signal="toggled" from="Main GUI/Dropdown container/Settings" to="Menus GUI/Settings_bar/UITweener" method="set_value"]

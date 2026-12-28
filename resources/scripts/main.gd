@@ -156,6 +156,7 @@ func spawn_chiken():
 	chiken.hovering = true
 	chiken.holding = true
 	chiken.disable_chiken_fix = disable_chiken_fix
+	chiken.set_size(randf_range(1.2,1.8))
 	karage_container.add_child(chiken)
 	chiken_secret()
 
