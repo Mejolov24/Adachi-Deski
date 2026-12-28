@@ -46,6 +46,10 @@
 [ext_resource type="Script" uid="uid://db3bc6xk5qio" path="res://resources/scripts/ClothingGrid.gd" id="38_rxxc4"]
 [ext_resource type="Script" uid="uid://c8lkqq5714r3e" path="res://resources/scripts/FileEathandler.gd" id="43_t0xxm"]
 [ext_resource type="PackedScene" uid="uid://gjahoy2gu7u4" path="res://resources/173/dump.tscn" id="44_na0sl"]
+[ext_resource type="Script" uid="uid://cb3qi78irdkmb" path="res://resources/scripts/TimedEventHandler.gd" id="47_iu6pl"]
+[ext_resource type="PackedScene" uid="uid://bsyp3sd6bt3n" path="res://resources/scenes/birthday.tscn" id="48_kliqg"]
+[ext_resource type="Resource" uid="uid://d3e3y3dcvv3xb" path="res://resources/Clothing/Hats/Party.tres" id="49_8m7qu"]
+[ext_resource type="AudioStream" uid="uid://chbfe4co5jjne" path="res://resources/audio/rei/happy birthday.wav" id="50_m2158"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8a7rb"]
 animations = [{
@@ -191,7 +195,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_xh0li"]
 resource_name = "tomato"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -894,10 +898,23 @@ max_polyphony = 4
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1319275997]
 max_polyphony = 4
 
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=1494274826]
+max_polyphony = 4
+
 [node name="FileEatHandler" type="Node" parent="." unique_id=477299024 node_paths=PackedStringArray("deski")]
 script = ExtResource("43_t0xxm")
 deski = NodePath("..")
 dump_scene = ExtResource("44_na0sl")
+
+[node name="TimedEventHandler" type="CanvasGroup" parent="." unique_id=2096146263 node_paths=PackedStringArray("deski", "cosmetic_handler", "audio")]
+script = ExtResource("47_iu6pl")
+deski = NodePath("..")
+cosmetic_handler = NodePath("../Menus GUI/Clothing/Hats")
+birthday_scene = ExtResource("48_kliqg")
+birthday_cosmetic = ExtResource("49_8m7qu")
+birthday_audio = ExtResource("50_m2158")
+audio = NodePath("../AudioStreamPlayer3")
+metadata/_custom_type_script = "uid://cb3qi78irdkmb"
 
 [connection signal="toggled" from="Main GUI/Dropdown container/Settings" to="Menus GUI/Settings_bar/UITweener" method="set_value"]
 [connection signal="pressed" from="Main GUI/Dropdown container/clothing" to="Menus GUI" method="set_clothing"]
