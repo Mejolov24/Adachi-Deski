@@ -1,3 +1,4 @@
+class_name PatHandler
 extends Sprite2D
 
 @export var deski : DeskiMain
@@ -19,6 +20,7 @@ var pat_enabled : bool = false
 func set_pat_enabled(enabled : bool):
 	pat_enabled = enabled
 	if(enabled):
+		deski.tomato_on = false
 		Input.set_custom_mouse_cursor(pat_cursor_texture)
 	else:
 		Input.set_custom_mouse_cursor(null)

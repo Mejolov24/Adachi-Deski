@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d4e3yb7tt58fj" path="res://resources/scripts/main.gd" id="1_1iwgk"]
 [ext_resource type="PackedScene" uid="uid://c41etbabrclxv" path="res://resources/scenes/food_base.tscn" id="2_1iwgk"]
+[ext_resource type="Texture2D" uid="uid://b48tuyaokgsup" path="res://resources/sprites/tomato_cursor.png" id="2_2o385"]
 [ext_resource type="AudioStream" uid="uid://depr6r33d7dwx" path="res://resources/audio/rei/eat_1.mp3" id="3_6ktyc"]
 [ext_resource type="PackedScene" uid="uid://dkqfg5l0tn56e" path="res://resources/scenes/kfc.tscn" id="3_x3fnh"]
 [ext_resource type="AudioStream" uid="uid://rgskgtpct7lg" path="res://resources/audio/rei/eat_2.mp3" id="4_4qhyj"]
@@ -239,7 +240,7 @@ corner_radius_bottom_left = 8
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nn8ea"]
 size = Vector2(256, 138)
 
-[node name="Control" type="Control" unique_id=58290285 node_paths=PackedStringArray("main_gui", "menus_gui", "rei", "rei_sprite", "pat_area", "pat_bar", "food_bar", "explosion_gfx", "karage_container", "animation_player", "rei_audio", "other_audio")]
+[node name="Control" type="Control" unique_id=58290285 node_paths=PackedStringArray("main_gui", "menus_gui", "rei", "rei_sprite", "pat_area", "pat_bar", "food_bar", "explosion_gfx", "karage_container", "animation_player", "pat_handler", "rei_audio", "other_audio")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -258,6 +259,8 @@ food_bar = NodePath("Main GUI/food_bar")
 explosion_gfx = NodePath("Rei/ExplosionGFX")
 karage_container = NodePath("karage_container")
 animation_player = NodePath("Rei/AnimationHandler")
+pat_handler = NodePath("Rei/PatHandler")
+tomato_cursor = ExtResource("2_2o385")
 chiken_scenes = Array[PackedScene]([ExtResource("2_1iwgk"), ExtResource("3_x3fnh")])
 chiken_physics = ExtResource("4_6rkvh")
 rei_audio = NodePath("AudioStreamPlayer")

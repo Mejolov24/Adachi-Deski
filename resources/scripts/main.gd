@@ -12,8 +12,10 @@ extends Control
 @export var explosion_gfx : SPAStreamer
 @export var karage_container : Node
 @export var animation_player : AnimationPlayer
+@export var pat_handler : PatHandler
 
 @export_group("Resources")
+@export var tomato_cursor : Texture
 @export var chiken_scenes : Array[PackedScene]
 @export var chiken_physics : PhysicsMaterial
 @export var rei_audio : AudioStreamPlayer
@@ -240,6 +242,12 @@ func _tomato_hitted():
 	animation_player.speed_scale = 1.0
 	rei_audio.stream = rei_sounds[randi_range(0,3)]
 	rei_audio.play()
+	pat_accumulation -= 10
 
 func _on_tomato_toggled(toggled_on: bool) -> void:
 	tomato_on = toggled_on
+	if(toggled_on):
+		pat_handler.pat_enabled = false
+		Input.set_custom_mouse_cursor(tomato_cursor)
+	else:
+		Input.set_custom_mouse_cursor(null)

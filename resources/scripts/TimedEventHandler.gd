@@ -18,8 +18,7 @@ func _ready() -> void:
 	month = date["month"]
 	print(date)
 	
-	if(day == 1 and month == 1): birhtday_event()
-	birhtday_event()
+	if(day <= 1 and month <= 1): birhtday_event()
 
 func birhtday_event():
 	var node : Node2D = birthday_scene.instantiate()
